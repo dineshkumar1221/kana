@@ -1,0 +1,252 @@
+[gd_scene load_steps=3 format=3 uid="uid://dldea2avcng0k"]
+
+[ext_resource type="Texture2D" uid="uid://26bxy4ll2ulu" path="res://Assets/Tilesets/Houses/house tiles 1 for level one.png" id="1_ht1"]
+[ext_resource type="Texture2D" uid="uid://ydipwbvyii01" path="res://Assets/Tilesets/Houses/house tiles 2 for level one.png" id="2_ht2"]
+
+[node name="Watchtower" type="Node2D"]
+z_index = -2
+texture_filter = 1
+scale = Vector2(2.4, 2.4)
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="StoneFront_1" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 21, 31, 31)
+
+[node name="StoneFront_2" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 55, 31, 31)
+
+[node name="TrimTop_3" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -82)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="MerlonL_4" type="Sprite2D" parent="Visuals"]
+position = Vector2(1, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 21, 16, 14)
+
+[node name="MerlonR_5" type="Sprite2D" parent="Visuals"]
+position = Vector2(19, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 21, 16, 14)
+
+[node name="Plinth_6" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="StoneFront_7" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 21, 31, 31)
+
+[node name="StoneFront_8" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 55, 31, 31)
+
+[node name="TrimTop_9" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -82)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="MerlonL_10" type="Sprite2D" parent="Visuals"]
+position = Vector2(32, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 21, 16, 14)
+
+[node name="MerlonR_11" type="Sprite2D" parent="Visuals"]
+position = Vector2(50, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 21, 16, 14)
+
+[node name="Plinth_12" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="StoneFront_13" type="Sprite2D" parent="Visuals"]
+position = Vector2(62, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(125, 21, 31, 31)
+
+[node name="StoneFront_14" type="Sprite2D" parent="Visuals"]
+position = Vector2(62, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(125, 55, 31, 31)
+
+[node name="TrimTop_15" type="Sprite2D" parent="Visuals"]
+position = Vector2(62, -82)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="MerlonL_16" type="Sprite2D" parent="Visuals"]
+position = Vector2(63, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 21, 16, 14)
+
+[node name="MerlonR_17" type="Sprite2D" parent="Visuals"]
+position = Vector2(81, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 21, 16, 14)
+
+[node name="Plinth_18" type="Sprite2D" parent="Visuals"]
+position = Vector2(62, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 20, 32, 32)
+
+[node name="StoneSide_19" type="Sprite2D" parent="Visuals"]
+position = Vector2(93, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 123, 31, 31)
+
+[node name="StoneSide_20" type="Sprite2D" parent="Visuals"]
+position = Vector2(93, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 157, 31, 31)
+
+[node name="TrimTop_21" type="Sprite2D" parent="Visuals"]
+position = Vector2(93, -82)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(430, 20, 32, 32)
+
+[node name="MerlonL_22" type="Sprite2D" parent="Visuals"]
+position = Vector2(95, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 123, 16, 14)
+
+[node name="MerlonR_23" type="Sprite2D" parent="Visuals"]
+position = Vector2(113, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 123, 16, 14)
+
+[node name="Plinth_24" type="Sprite2D" parent="Visuals"]
+position = Vector2(93, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(430, 20, 32, 32)
+
+[node name="StoneSide_25" type="Sprite2D" parent="Visuals"]
+position = Vector2(124, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 123, 31, 31)
+
+[node name="StoneSide_26" type="Sprite2D" parent="Visuals"]
+position = Vector2(124, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 157, 31, 31)
+
+[node name="TrimTop_27" type="Sprite2D" parent="Visuals"]
+position = Vector2(124, -82)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(430, 20, 32, 32)
+
+[node name="MerlonL_28" type="Sprite2D" parent="Visuals"]
+position = Vector2(126, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(57, 123, 16, 14)
+
+[node name="MerlonR_29" type="Sprite2D" parent="Visuals"]
+position = Vector2(144, -74)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(91, 123, 16, 14)
+
+[node name="Plinth_30" type="Sprite2D" parent="Visuals"]
+position = Vector2(124, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(430, 20, 32, 32)
+
+[node name="Door_31" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -62)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 326, 32, 32)
+
+[node name="Door_32" type="Sprite2D" parent="Visuals"]
+position = Vector2(31, -31)
+texture = ExtResource("1_ht1")
+centered = false
+region_enabled = true
+region_rect = Rect2(260, 360, 32, 32)
+
+[node name="VineTop_33" type="Sprite2D" parent="Visuals"]
+position = Vector2(60, -68)
+texture = ExtResource("2_ht2")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 47, 31, 37)
+
+[node name="VineBase_34" type="Sprite2D" parent="Visuals"]
+position = Vector2(-4, -40)
+texture = ExtResource("2_ht2")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 48, 41, 40)
+
+[node name="RoofCollision" type="StaticBody2D" parent="."]
+collision_mask = 0

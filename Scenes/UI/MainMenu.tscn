@@ -1,0 +1,761 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="1_main_menu"]
+[ext_resource type="Texture2D" uid="uid://8pbu8t5oggg7" path="res://Assets/Tilesets/Level_1/tiles for level one.png" id="2_ground_tex"]
+[ext_resource type="Texture2D" uid="uid://cphoamxyn2q30" path="res://Assets/Tilesets/Trees/tree tiles for level one.png" id="3_tree_tex"]
+[ext_resource type="PackedScene" uid="uid://b55h82ugn0a17" path="res://Scenes/Environment/Cottage.tscn" id="4_cottage"]
+[ext_resource type="PackedScene" uid="uid://dldea2avcng0k" path="res://Scenes/Environment/Watchtower.tscn" id="5_watchtower"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+offsets = PackedFloat32Array(0, 0.45, 0.82, 1)
+colors = PackedColorArray(0.08, 0.14, 0.28, 1, 0.18, 0.34, 0.56, 1, 0.42, 0.64, 0.82, 1, 0.72, 0.82, 0.84, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+width = 64
+height = 256
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_panel"]
+bg_color = Color(0.07, 0.09, 0.16, 0.82)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 0.73, 0.35, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elem_fire"]
+bg_color = Color(0.95, 0.35, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elem_water"]
+bg_color = Color(0.24, 0.68, 0.96, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elem_earth"]
+bg_color = Color(0.35, 0.78, 0.38, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elem_air"]
+bg_color = Color(0.95, 0.86, 0.45, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+bg_color = Color(0.06, 0.08, 0.14, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.69, 0.34, 0.92)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.11, 0.14, 0.24, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.63, 0.3, 0.92)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.19, 0.24, 0.39, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.87, 0.46, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.28, 0.2, 0.12, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.76, 0.32, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_selected"]
+bg_color = Color(0.25, 0.2, 0.09, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.88, 0.42, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_grabber"]
+bg_color = Color(0.96, 0.82, 0.38, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_track"]
+bg_color = Color(0.15, 0.18, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.55, 0.28, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu")
+
+[node name="PauseDimmer" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.07, 0.72)
+
+[node name="BackgroundLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SkyGradient" type="TextureRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+
+[node name="DistantHillFar" type="ColorRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -245.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.15, 0.27, 0.36, 0.55)
+
+[node name="DistantHillMid" type="ColorRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -175.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.11, 0.22, 0.27, 0.72)
+
+[node name="SceneryStage" type="Node2D" parent="BackgroundLayer"]
+position = Vector2(573.5, 648)
+
+[node name="Trees" type="Node2D" parent="BackgroundLayer/SceneryStage"]
+texture_filter = 1
+
+[node name="BgTreeLeft" type="Sprite2D" parent="BackgroundLayer/SceneryStage/Trees"]
+modulate = Color(0.76, 0.86, 0.9, 1)
+position = Vector2(-500, -108)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("3_tree_tex")
+centered = false
+offset = Vector2(-44.5, -112)
+region_enabled = true
+region_rect = Rect2(326, 16, 89, 112)
+
+[node name="TallOakLeft" type="Sprite2D" parent="BackgroundLayer/SceneryStage/Trees"]
+position = Vector2(-270, -108)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("3_tree_tex")
+centered = false
+offset = Vector2(-83, -230)
+region_enabled = true
+region_rect = Rect2(156, 26, 166, 230)
+
+[node name="PineRight" type="Sprite2D" parent="BackgroundLayer/SceneryStage/Trees"]
+modulate = Color(0.84, 0.9, 0.92, 1)
+position = Vector2(275, -108)
+scale = Vector2(1.95, 1.95)
+texture = ExtResource("3_tree_tex")
+centered = false
+offset = Vector2(-44, -114)
+region_enabled = true
+region_rect = Rect2(316, 142, 88, 114)
+
+[node name="TallOakRight" type="Sprite2D" parent="BackgroundLayer/SceneryStage/Trees"]
+position = Vector2(495, -108)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3_tree_tex")
+centered = false
+offset = Vector2(-83, -230)
+region_enabled = true
+region_rect = Rect2(156, 26, 166, 230)
+
+[node name="Houses" type="Node2D" parent="BackgroundLayer/SceneryStage"]
+
+[node name="LeftCottage" parent="BackgroundLayer/SceneryStage/Houses" instance=ExtResource("4_cottage")]
+z_index = 0
+position = Vector2(-565, -108)
+scale = Vector2(1.5, 1.5)
+
+[node name="RightWatchtower" parent="BackgroundLayer/SceneryStage/Houses" instance=ExtResource("5_watchtower")]
+z_index = 0
+position = Vector2(335, -108)
+scale = Vector2(1.55, 1.55)
+
+[node name="GroundTiles" type="Node2D" parent="BackgroundLayer/SceneryStage"]
+texture_filter = 1
+
+[node name="TileM5" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(-590, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileM4" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(-472, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileM3" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(-354, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileM2" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(-236, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileM1" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(-118, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="Tile0" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(0, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileP1" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(118, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileP2" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(236, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileP3" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(354, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="TileP4" type="Sprite2D" parent="BackgroundLayer/SceneryStage/GroundTiles"]
+position = Vector2(472, -114)
+texture = ExtResource("2_ground_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(241, 33, 126, 117)
+
+[node name="Vignette" type="ColorRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.1, 0.34)
+
+[node name="UIScaleRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1147.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="CenterWrapper" type="CenterContainer" parent="UIScaleRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TitleBanner" type="PanelContainer" parent="UIScaleRoot/CenterWrapper/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_panel")
+
+[node name="TitleMargin" type="MarginContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 16
+
+[node name="TitleVBox" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.89, 0.52, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_colors/font_outline_color = Color(0.14, 0.08, 0.03, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "KANA – The Four Elemental Powers"
+horizontal_alignment = 1
+
+[node name="ElementBar" type="HBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="FirePip" type="Panel" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox/ElementBar"]
+custom_minimum_size = Vector2(38, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_elem_fire")
+
+[node name="WaterPip" type="Panel" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox/ElementBar"]
+custom_minimum_size = Vector2(38, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_elem_water")
+
+[node name="EarthPip" type="Panel" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox/ElementBar"]
+custom_minimum_size = Vector2(38, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_elem_earth")
+
+[node name="AirPip" type="Panel" parent="UIScaleRoot/CenterWrapper/MainVBox/TitleBanner/TitleMargin/TitleVBox/ElementBar"]
+custom_minimum_size = Vector2(38, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_elem_air")
+
+[node name="MenuPanel" type="PanelContainer" parent="UIScaleRoot/CenterWrapper/MainVBox"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="MenuMargin" type="MarginContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="MenuVBox" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LevelSelectSection" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="LevelSelectLabel" type="Label" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.88, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "CHOOSE STARTING LEVEL"
+horizontal_alignment = 1
+
+[node name="LevelButtonsHBox" type="HBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/LevelButtonsHBox"]
+custom_minimum_size = Vector2(134, 42)
+layout_mode = 2
+focus_neighbor_right = NodePath("../Level2Button")
+focus_neighbor_bottom = NodePath("../../../PlayButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_selected")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "LEVEL 1"
+
+[node name="Level2Button" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/LevelButtonsHBox"]
+custom_minimum_size = Vector2(134, 42)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Level1Button")
+focus_neighbor_bottom = NodePath("../../../PlayButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "LEVEL 2"
+
+[node name="PlayButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
+custom_minimum_size = Vector2(278, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../LevelSelectSection/LevelButtonsHBox/Level1Button")
+focus_neighbor_bottom = NodePath("../VolumeButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "PLAY"
+
+[node name="VolumeButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
+custom_minimum_size = Vector2(278, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../ControlButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "VOLUME SETTING"
+
+[node name="ControlButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
+custom_minimum_size = Vector2(278, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../VolumeButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "CONTROL SETTING"
+
+[node name="ExitButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
+custom_minimum_size = Vector2(278, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ControlButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "EXIT"
+
+[node name="VolumeOverlay" type="ColorRect" parent="UIScaleRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.62)
+
+[node name="CenterContainer" type="CenterContainer" parent="UIScaleRoot/VolumeOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VolumePanel" type="PanelContainer" parent="UIScaleRoot/VolumeOverlay/CenterContainer"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="VolumeMargin" type="MarginContainer" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VolumeVBox" type="VBoxContainer" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="VolumeTitle" type="Label" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.89, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "VOLUME SETTING"
+horizontal_alignment = 1
+
+[node name="VolumeRow" type="HBoxContainer" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox/VolumeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 18
+text = "Master Volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox/VolumeRow"]
+custom_minimum_size = Vector2(180, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_grabber")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_grabber")
+value = 100.0
+
+[node name="VolumeValueLabel" type="Label" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox/VolumeRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.89, 0.52, 1)
+theme_override_font_sizes/font_size = 18
+text = "100%"
+horizontal_alignment = 2
+
+[node name="VolumeBackButton" type="Button" parent="UIScaleRoot/VolumeOverlay/CenterContainer/VolumePanel/VolumeMargin/VolumeVBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "BACK"
+
+[node name="ControlOverlay" type="ColorRect" parent="UIScaleRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.62)
+
+[node name="CenterContainer" type="CenterContainer" parent="UIScaleRoot/ControlOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlPanel" type="PanelContainer" parent="UIScaleRoot/ControlOverlay/CenterContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="ControlMargin" type="MarginContainer" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="ControlVBox" type="VBoxContainer" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ControlTitle" type="Label" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.89, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "CONTROL SETTING"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 15
+text = "Click a control button to change its key"
+horizontal_alignment = 1
+
+[node name="ControlRowsVBox" type="VBoxContainer" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ControlButtonsHBox" type="HBoxContainer" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResetControlsButton" type="Button" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox/ControlButtonsHBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "RESET DEFAULTS"
+
+[node name="ControlBackButton" type="Button" parent="UIScaleRoot/ControlOverlay/CenterContainer/ControlPanel/ControlMargin/ControlVBox/ControlButtonsHBox"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "BACK"

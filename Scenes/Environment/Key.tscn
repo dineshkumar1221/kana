@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/key.gd" id="1_key_script"]
+[ext_resource type="Texture2D" path="res://Assets/key.png" id="2_key_tex"]
+
+[sub_resource type="Shader" id="Shader_key_cutout"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float lum = max(tex.r, max(tex.g, tex.b));
+	float mask = smoothstep(0.24, 0.40, lum);
+	tex.a *= mask;
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_key_cutout"]
+shader = SubResource("Shader_key_cutout")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_key_pickup"]
+radius = 32.0
+
+[node name="Key" type="Node2D"]
+script = ExtResource("1_key_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_key_cutout")
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("2_key_tex")
+region_enabled = true
+region_rect = Rect2(100, 22, 180, 162)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_key_pickup")

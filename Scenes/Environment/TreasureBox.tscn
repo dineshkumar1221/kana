@@ -1,0 +1,176 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/treasure_box.gd" id="1_treasure_script"]
+[ext_resource type="Texture2D" path="res://Assets/treature box.png" id="2_treasure_tex"]
+
+[sub_resource type="Shader" id="Shader_treasure_cutout"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float lum = max(tex.r, max(tex.g, tex.b));
+	float mask = smoothstep(0.025, 0.075, lum);
+	tex.a *= mask;
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_treasure_cutout"]
+shader = SubResource("Shader_treasure_cutout")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_0"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(0, 0, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_1"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(384, 0, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_2"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(768, 0, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_3"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(1152, 0, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_4"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(0, 256, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_5"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(384, 256, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_6"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(768, 256, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_7"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(1152, 256, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_8"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(0, 512, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_9"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(384, 512, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_10"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(768, 512, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_11"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(1152, 512, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_12"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(0, 768, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_13"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(384, 768, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_14"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(768, 768, 384, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frame_15"]
+atlas = ExtResource("2_treasure_tex")
+region = Rect2(1152, 768, 384, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_treasure_box"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_0")
+}],
+"loop": false,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_15")
+}],
+"loop": false,
+"name": &"open",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frame_15")
+}],
+"loop": false,
+"name": &"opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_treasure_area"]
+size = Vector2(128, 92)
+
+[node name="TreasureBox" type="Node2D"]
+script = ExtResource("1_treasure_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_treasure_cutout")
+position = Vector2(0, -37)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_treasure_box")
+animation = &"closed"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -46)
+shape = SubResource("RectangleShape2D_treasure_area")

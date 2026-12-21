@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/wind_updraft.gd" id="1_wind"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wind"]
+size = Vector2(110, 360)
+
+[sub_resource type="Gradient" id="Gradient_wind"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.32, 0.96, 0.72, 0, 0.65, 1, 0.88, 0.8, 0.85, 1, 0.96, 0)
+
+[node name="WindUpdraft" type="Area2D"]
+z_index = -1
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wind")
+
+[node name="VentSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -180)
+shape = SubResource("RectangleShape2D_wind")
+
+[node name="StreamParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -162)
+amount = 28
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(44, 162)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 120.0
+initial_velocity_max = 240.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_wind")

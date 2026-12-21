@@ -1,0 +1,115 @@
+[gd_resource type="TileSet" load_steps=16 format=3 uid="uid://ndxkpipd0a05"]
+
+[ext_resource type="Texture2D" uid="uid://cphoamxyn2q30" path="res://Assets/Tilesets/Trees/tree tiles for level one.png" id="1_6x2ib"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhbce"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(156, 26)
+texture_region_size = Vector2i(166, 230)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 99)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_etkek"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(326, 16)
+texture_region_size = Vector2i(89, 112)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 40)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j8gj5"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(108, 16)
+texture_region_size = Vector2i(26, 26)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -3)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ymvgs"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(12, 100)
+texture_region_size = Vector2i(32, 19)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -6)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6gw1a"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(41, 252)
+texture_region_size = Vector2i(22, 23)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -4)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blraa"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(357, 368)
+texture_region_size = Vector2i(30, 48)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d5p8n"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(316, 142)
+texture_region_size = Vector2i(88, 114)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 41)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6xldn"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(133, 303)
+texture_region_size = Vector2i(157, 49)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_icfq7"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(419, 315)
+texture_region_size = Vector2i(98, 37)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 2)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8j5fm"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(575, 271)
+texture_region_size = Vector2i(73, 37)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 2)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bdqtt"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(309, 321)
+texture_region_size = Vector2i(96, 31)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d1c4c"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(623, 321)
+texture_region_size = Vector2i(81, 31)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8s8uf"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(255, 284)
+texture_region_size = Vector2i(56, 24)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -4)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ew4k"]
+texture = ExtResource("1_6x2ib")
+margins = Vector2i(60, 135)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_bhbce")
+sources/1 = SubResource("TileSetAtlasSource_etkek")
+sources/2 = SubResource("TileSetAtlasSource_d5p8n")
+sources/3 = SubResource("TileSetAtlasSource_6xldn")
+sources/4 = SubResource("TileSetAtlasSource_icfq7")
+sources/5 = SubResource("TileSetAtlasSource_8j5fm")
+sources/6 = SubResource("TileSetAtlasSource_bdqtt")
+sources/7 = SubResource("TileSetAtlasSource_d1c4c")
+sources/8 = SubResource("TileSetAtlasSource_8s8uf")
+sources/9 = SubResource("TileSetAtlasSource_0ew4k")
+sources/10 = SubResource("TileSetAtlasSource_j8gj5")
+sources/11 = SubResource("TileSetAtlasSource_ymvgs")
+sources/12 = SubResource("TileSetAtlasSource_6gw1a")
+sources/13 = SubResource("TileSetAtlasSource_blraa")

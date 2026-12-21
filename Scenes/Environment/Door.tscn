@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bb1qcttlevpg3"]
+
+[ext_resource type="Texture2D" uid="uid://bbcdni68gb3fq" path="res://Assets/door.png" id="2_door_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(24, 187)
+
+[node name="Door" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -93.34)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("2_door_tex")
+region_enabled = true
+region_rect = Rect2(125, 48, 45, 359)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -93.5)
+shape = SubResource("RectangleShape2D_door")

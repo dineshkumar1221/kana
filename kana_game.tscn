@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3 uid="uid://df3dsy1yim8dq"]
+
+[ext_resource type="PackedScene" uid="uid://c4qpce228r1dp" path="res://Scenes/Environment/BreakableBox.tscn" id="2_vs5qq"]
+[ext_resource type="PackedScene" uid="uid://dh1djrvfx8pyr" path="res://Scenes/Levels/Level_1.tscn" id="3_g7g38"]
+[ext_resource type="PackedScene" uid="uid://vx47hsb5j5wr" path="res://Scenes/Levels/Level_2.tscn" id="3_kyks4"]
+
+[node name="kana game" type="Node2D"]
+
+[node name="Level_1" parent="." instance=ExtResource("3_g7g38")]
+position = Vector2(726, -678)
+
+[node name="BreakableBox" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(4782, 929)
+
+[node name="BreakableBox2" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(4632, 929)
+
+[node name="BreakableBox3" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(4713, 927)
+
+[node name="BreakableBox4" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(4671, 855)
+
+[node name="BreakableBox5" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(4757, 851)
+
+[node name="BreakableBox6" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(826, -4441)
+
+[node name="BreakableBox7" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(744, -4444)
+
+[node name="BreakableBox8" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(787, -4512)
+
+[node name="BreakableBox9" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(420, -3411)
+
+[node name="BreakableBox10" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(477, -3482)
+
+[node name="BreakableBox11" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(498, -3407)
+
+[node name="BreakableBox12" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(576, -3411)
+
+[node name="BreakableBox13" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(12329, 470)
+
+[node name="BreakableBox14" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(12401, 468)
+
+[node name="BreakableBox15" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(10519, 477)
+
+[node name="BreakableBox16" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(10593, 475)
+
+[node name="BreakableBox17" parent="." instance=ExtResource("2_vs5qq")]
+position = Vector2(10537, 418)
+
+[node name="Level_2" parent="." instance=ExtResource("3_kyks4")]
+position = Vector2(-2599, 12451)

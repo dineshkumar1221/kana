@@ -1,0 +1,167 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/dragon_dialogue_ui.gd" id="1_dialogue_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpg_box"]
+bg_color = Color(0.06, 0.07, 0.13, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 0.73, 0.36, 0.98)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speaker_badge"]
+bg_color = Color(0.11, 0.13, 0.22, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.69, 0.34, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_normal"]
+bg_color = Color(0.13, 0.16, 0.27, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.69, 0.34, 0.96)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_hover"]
+bg_color = Color(0.22, 0.28, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.87, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_pressed"]
+bg_color = Color(0.3, 0.22, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.78, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="DragonDialogue_UI" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_dialogue_ui")
+
+[node name="BottomMargin" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -188.0
+offset_right = -36.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="OuterPanel" type="PanelContainer" parent="BottomMargin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rpg_box")
+
+[node name="InnerMargin" type="MarginContainer" parent="BottomMargin/OuterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="MainVBox" type="VBoxContainer" parent="BottomMargin/OuterPanel/InnerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerBadge" type="PanelContainer" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/HeaderRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_speaker_badge")
+
+[node name="SpeakerMargin" type="MarginContainer" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/HeaderRow/SpeakerBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="SpeakerLabel" type="Label" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/HeaderRow/SpeakerBadge/SpeakerMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "KANA"
+
+[node name="Spacer" type="Control" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProgressLabel" type="Label" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.76, 0.62, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "1 / 6"
+vertical_alignment = 1
+
+[node name="BodyRow" type="HBoxContainer" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="DialogueLabel" type="Label" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/BodyRow"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.97, 0.95, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.07, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 19
+text = "Dialogue text appears here."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="BottomMargin/OuterPanel/InnerMargin/MainVBox/BodyRow"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.99, 0.93, 0.76, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_next_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_next_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_next_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_next_hover")
+text = "NEXT"

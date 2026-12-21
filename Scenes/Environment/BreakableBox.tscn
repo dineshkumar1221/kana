@@ -1,0 +1,122 @@
+[gd_scene load_steps=16 format=3 uid="uid://c4qpce228r1dp"]
+
+[ext_resource type="Script" path="res://Scripts/Environment/breakable_box.gd" id="1_box_script"]
+[ext_resource type="Texture2D" uid="uid://hgdfbau3a2de" path="res://Assets/box.png" id="2_box_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_3"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(1152, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_4"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(0, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_5"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(384, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_6"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(768, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_7"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(1152, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_8"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(0, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_9"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(384, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_10"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(768, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_1"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(384, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_2"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(768, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box_0"]
+atlas = ExtResource("2_box_tex")
+region = Rect2(0, 0, 384, 341)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_box"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_10")
+}],
+"loop": false,
+"name": &"break",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_1")
+}],
+"loop": false,
+"name": &"crack_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_2")
+}],
+"loop": false,
+"name": &"crack_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_box_0")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(76, 74)
+
+[node name="BreakableBox" type="StaticBody2D"]
+collision_layer = 33
+collision_mask = 0
+script = ExtResource("1_box_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -33.5)
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_box")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -37)
+shape = SubResource("RectangleShape2D_box")

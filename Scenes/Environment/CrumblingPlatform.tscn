@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/crumbling_platform.gd" id="1_crumble"]
+[ext_resource type="Texture2D" uid="uid://8pbu8t5oggg7" path="res://Assets/Tilesets/Level_1/tiles for level one.png" id="2_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(118, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(114, 18)
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.55, 0.85, 0.42, 0.9, 0.35, 0.28, 0.22, 0)
+
+[node name="CrumblingPlatform" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_crumble")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-60.5, -28.5)
+texture = ExtResource("2_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(1036, 33, 121, 63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="StepDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepDetector"]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 8)
+emitting = false
+amount = 14
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(46, 12)
+direction = Vector2(0, 1)
+spread = 35.0
+gravity = Vector2(0, 180)
+initial_velocity_min = 12.0
+initial_velocity_max = 45.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_dust")

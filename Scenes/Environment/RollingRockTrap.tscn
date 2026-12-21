@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://eq7alwys75fm"]
+
+[ext_resource type="Script" path="res://Scripts/Environment/rolling_rock_trap.gd" id="1_trap_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_proximity"]
+size = Vector2(680, 620)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_active_zone"]
+size = Vector2(3247, 2893)
+
+[node name="RollingRockTrap" type="Node2D"]
+script = ExtResource("1_trap_script")
+
+[node name="ProximityTrigger" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityTrigger"]
+position = Vector2(180, 120)
+shape = SubResource("RectangleShape2D_proximity")
+
+[node name="ActiveZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActiveZone"]
+position = Vector2(1273.5, 1066.5)
+shape = SubResource("RectangleShape2D_active_zone")

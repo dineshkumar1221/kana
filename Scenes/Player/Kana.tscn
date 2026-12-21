@@ -1,0 +1,250 @@
+[gd_scene load_steps=28 format=3 uid="uid://cw5fxqsv5p167"]
+
+[ext_resource type="Script" path="res://Scripts/Player/kana.gd" id="1_kana_script"]
+[ext_resource type="Texture2D" uid="uid://xcmanstw4bdq" path="res://Assets/Player/main character.png" id="2_kana_sheet"]
+
+[sub_resource type="Shader" id="Shader_checkerboard_alpha"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float cmax = max(tex.r, max(tex.g, tex.b));
+	float cmin = min(tex.r, min(tex.g, tex.b));
+	if (cmin >= 0.86 && (cmax - cmin) <= 0.055) {
+		tex.a = 0.0;
+	}
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kana"]
+shader = SubResource("Shader_checkerboard_alpha")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_0"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(471, 507, 144, 131)
+margin = Rect2(78, 32, 136, 39)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_1"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(615, 480, 192, 157)
+margin = Rect2(44, 5, 88, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_2"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(807, 490, 238, 148)
+margin = Rect2(35, 15, 42, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_3"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1045, 489, 194, 149)
+margin = Rect2(67, 14, 86, 21)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_4"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1239, 517, 124, 121)
+margin = Rect2(76, 42, 156, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack_5"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1386, 515, 98, 123)
+margin = Rect2(93, 40, 182, 47)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(501, 45, 82, 119)
+margin = Rect2(95, 47, 198, 51)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(623, 46, 80, 114)
+margin = Rect2(96, 48, 200, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(742, 46, 79, 114)
+margin = Rect2(97, 48, 201, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(867, 46, 81, 114)
+margin = Rect2(96, 48, 199, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(990, 40, 79, 120)
+margin = Rect2(97, 42, 201, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_5"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1107, 44, 80, 121)
+margin = Rect2(96, 46, 200, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_6"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1233, 46, 79, 114)
+margin = Rect2(97, 48, 201, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_7"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1352, 42, 76, 118)
+margin = Rect2(98, 44, 204, 52)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_0"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(610, 351, 98, 109)
+margin = Rect2(84, 53, 182, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_1"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(729, 353, 101, 108)
+margin = Rect2(81, 55, 179, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_2"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(854, 354, 132, 100)
+margin = Rect2(79, 56, 148, 70)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_3"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(986, 353, 122, 98)
+margin = Rect2(86, 55, 158, 72)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_4"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1117, 350, 103, 99)
+margin = Rect2(86, 52, 177, 71)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_5"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1240, 353, 101, 95)
+margin = Rect2(87, 55, 179, 75)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_6"]
+atlas = ExtResource("2_kana_sheet")
+region = Rect2(1359, 349, 103, 100)
+margin = Rect2(83, 51, 177, 70)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kana"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack_5")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_6")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kana"]
+radius = 22.0
+height = 108.0
+
+[node name="Kana" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_kana_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_kana")
+position = Vector2(0, -77)
+sprite_frames = SubResource("SpriteFrames_kana")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -54)
+shape = SubResource("CapsuleShape2D_kana")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -64)
+position_smoothing_enabled = true

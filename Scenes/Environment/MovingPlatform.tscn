@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjryae0qq7ghk"]
+
+[ext_resource type="Script" path="res://Scripts/Environment/moving_platform.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://8pbu8t5oggg7" path="res://Assets/Tilesets/Level_1/tiles for level one.png" id="2_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moving_platform"]
+size = Vector2(238, 58)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_script")
+one_way_collision = false
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="LeftCap" type="Sprite2D" parent="Visuals"]
+position = Vector2(-121, -31)
+texture = ExtResource("2_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(1036, 33, 121, 63)
+
+[node name="RightCap" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -31)
+texture = ExtResource("2_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(1359, 33, 122, 63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_moving_platform")

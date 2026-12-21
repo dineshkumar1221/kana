@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/rolling_rock.gd" id="1_rock_script"]
+[ext_resource type="Texture2D" path="res://Assets/rolling rock.png" id="2_rock_tex"]
+
+[sub_resource type="Shader" id="Shader_rock_cutout"]
+code = "shader_type canvas_item;
+
+uniform vec2 region_center_px = vec2(139.5, 226.5);
+uniform vec2 tex_size_px = vec2(1774.0, 887.0);
+uniform float inner_keep_radius = 114.0;
+uniform float outer_cut_radius = 124.5;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	vec2 px = UV * tex_size_px;
+	float dist = length(px - region_center_px);
+	float lum = max(tex.r, max(tex.g, tex.b));
+	if (dist > outer_cut_radius || (dist > inner_keep_radius && lum < 0.08)) {
+		tex.a = 0.0;
+	}
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rock_cutout"]
+shader = SubResource("Shader_rock_cutout")
+shader_parameter/region_center_px = Vector2(139.5, 226.5)
+shader_parameter/tex_size_px = Vector2(1774, 887)
+shader_parameter/inner_keep_radius = 114.0
+shader_parameter/outer_cut_radius = 124.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rock"]
+radius = 108.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rock_hitbox"]
+radius = 112.0
+
+[node name="RollingRock" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 1
+floor_stop_on_slope = false
+floor_max_angle = 1.13446
+floor_snap_length = 28.0
+script = ExtResource("1_rock_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_rock_cutout")
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("2_rock_tex")
+region_enabled = true
+region_rect = Rect2(14, 104, 252, 246)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_rock_hitbox")

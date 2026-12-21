@@ -1,0 +1,122 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/heart_pickup.gd" id="1_heart_script"]
+[ext_resource type="Texture2D" path="res://Assets/heart.png" id="2_heart_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(0, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(384, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(768, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(1152, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(0, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(384, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(768, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(1152, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(0, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h9"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(384, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h10"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(768, 683, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h11"]
+atlas = ExtResource("2_heart_tex")
+region = Rect2(1152, 683, 384, 341)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_heart"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h11")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 14.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heart_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heart_pickup"]
+radius = 28.0
+
+[node name="HeartPickup" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 9
+script = ExtResource("1_heart_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.22, 0.22)
+sprite_frames = SubResource("SpriteFrames_heart")
+animation = &"spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_heart_body")
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_heart_pickup")
