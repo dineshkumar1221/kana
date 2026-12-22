@@ -27,6 +27,7 @@ func _init() -> void:
 	patrol_distance = 120.0
 	contact_damage = 7
 	attack_cooldown = 0.65
+	xp_category = "medium"
 
 
 func _on_enemy_ready() -> void:

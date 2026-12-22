@@ -34,6 +34,7 @@ func _init() -> void:
 	patrol_distance = 130.0
 	contact_damage = 8
 	attack_cooldown = 1.1
+	xp_category = "mini_boss"
 
 
 func _on_enemy_ready() -> void:

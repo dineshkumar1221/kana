@@ -1,0 +1,262 @@
+[gd_scene load_steps=27 format=3 uid="uid://cn7q43tyuvjyo"]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/forest_wolf.gd" id="1_jindf"]
+[ext_resource type="Texture2D" uid="uid://cseiefuelqv2h" path="res://Assets/level 2 wolf.png" id="2_ryk4m"]
+
+[sub_resource type="Shader" id="Shader_blss7"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	if (tex.a < 0.18) {
+		tex.a = 0.0;
+	}
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rlpph"]
+shader = SubResource("Shader_blss7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy2xy"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(479, 529, 236, 160)
+margin = Rect2(40, 22, 80, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nawlt"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(756, 551, 308, 138)
+margin = Rect2(4, 44, 8, 46)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rsjg"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(1118, 555, 226, 134)
+margin = Rect2(45, 48, 90, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbxpr"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(190, 852, 192, 155)
+margin = Rect2(62, 27, 124, 29)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jxbw"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(434, 852, 193, 155)
+margin = Rect2(61, 27, 123, 29)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g242d"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(671, 852, 218, 154)
+margin = Rect2(49, 28, 98, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh88u"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(924, 852, 243, 154)
+margin = Rect2(36, 28, 73, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsn8h"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(192, 725, 191, 121)
+margin = Rect2(62, 61, 125, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtjfs"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(433, 727, 191, 119)
+margin = Rect2(62, 63, 125, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk1ow"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(658, 706, 195, 140)
+margin = Rect2(60, 42, 121, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lq1ug"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(902, 722, 215, 124)
+margin = Rect2(50, 58, 101, 60)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cvh0"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(623, 144, 202, 159)
+margin = Rect2(57, 23, 114, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r78tw"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(847, 144, 198, 159)
+margin = Rect2(59, 23, 118, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgr3r"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(1065, 144, 198, 159)
+margin = Rect2(59, 23, 118, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0jbt"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(1282, 144, 209, 159)
+margin = Rect2(53, 23, 107, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubbay"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(720, 366, 221, 135)
+margin = Rect2(47, 47, 95, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4txx4"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(985, 366, 228, 135)
+margin = Rect2(44, 47, 88, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i5xk"]
+atlas = ExtResource("2_ryk4m")
+region = Rect2(1254, 354, 237, 147)
+margin = Rect2(39, 35, 79, 37)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kw5i8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yy2xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nawlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rsjg")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbxpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jxbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g242d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh88u")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsn8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtjfs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wk1ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lq1ug")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cvh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r78tw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgr3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0jbt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubbay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4txx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i5xk")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 11.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_115c0"]
+radius = 28.0
+height = 68.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o5pnc"]
+radius = 340.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40y0a"]
+size = Vector2(72, 68)
+
+[node name="Forest_Wolf" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_jindf")
+body_half_height = 34.0
+max_health = 30
+patrol_speed = 95.0
+chase_speed = 185.0
+patrol_distance = 120.0
+contact_damage = 8
+attack_cooldown = 0.85
+xp_category = "medium"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_rlpph")
+position = Vector2(0, -44)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_kw5i8")
+animation = &"attack"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("CapsuleShape2D_115c0")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -34)
+shape = SubResource("CircleShape2D_o5pnc")
+
+[node name="DamageArea" type="Area2D" parent="."]
+position = Vector2(168, 204)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(-168, -238)
+shape = SubResource("RectangleShape2D_40y0a")

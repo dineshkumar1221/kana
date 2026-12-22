@@ -4,7 +4,7 @@ extends Node2D
 ## Obstacles, Key Trials -> Grand Sacred Forest Sword Altar.
 
 @export var camera_limit_left: int = 0
-@export var camera_limit_right: int = 22420
+@export var camera_limit_right: int = 56286
 @export var camera_limit_top: int = -2000
 @export var camera_limit_bottom: int = 1680
 
@@ -17,25 +17,42 @@ extends Node2D
 @onready var objective_label: Label = $Level2BannerUI/TopMargin/PanelContainer/MarginContainer/TitleLabel
 @onready var fade_in_rect: ColorRect = $Level2BannerUI/FadeInRect
 @onready var kana: CharacterBody2D = $Kana
+@onready var level2_boss: Node = get_node_or_null("Enemies/level 2 boss")
+@onready var sword_room_door: Node = get_node_or_null("Obstacles/SwordRoomDoor")
+@onready var sword_door_lock_trigger: Area2D = get_node_or_null("Obstacles/SwordDoorLockTrigger") as Area2D
+
+const BOSS_ARENA_SPAWN := Vector2(51861.0, 680.0)
 
 var _bob_time: float = 0.0
 var _sword_base_y: float = -88.0
 var _sword_collected: bool = false
 var _player_near_shrine: bool = false
+var _boss_defeated: bool = false
 
 
 func _ready() -> void:
 	_build_forest_sword_textures()
+	var started_at_boss: bool = false
+	var pause_mgr := get_node_or_null("/root/PauseMenuManager")
+	if pause_mgr != null and pause_mgr.has_method("consume_pending_boss_start") and pause_mgr.consume_pending_boss_start():
+		started_at_boss = true
+		if kana != null:
+			kana.global_position = BOSS_ARENA_SPAWN
 	call_deferred("_configure_camera")
 
 	if objective_label != null:
-		objective_label.text = "OBJECTIVE: Find the Forest Sword"
+		objective_label.text = "OBJECTIVE: Defeat the Forest Guardian (LEVEL 2 BOSS)" if started_at_boss else "OBJECTIVE: Find the Forest Sword"
 	if shrine_prompt_label != null:
 		shrine_prompt_label.text = "Ancient Stone Altar — Press Attack (J) to claim the Forest Sword"
 		shrine_prompt_label.visible = false
 	if shrine_area != null:
 		shrine_area.body_entered.connect(_on_shrine_area_body_entered)
 		shrine_area.body_exited.connect(_on_shrine_area_body_exited)
+	if sword_door_lock_trigger != null:
+		sword_door_lock_trigger.body_entered.connect(_on_sword_door_lock_entered)
+		sword_door_lock_trigger.body_exited.connect(_on_sword_door_lock_exited)
+	if level2_boss != null and level2_boss.has_signal("boss_defeated"):
+		level2_boss.boss_defeated.connect(_on_level2_boss_defeated)
 
 	_play_arrival_fade_in()
 
@@ -78,14 +95,32 @@ func get_floor_respawn_position(death_pos: Vector2) -> Vector2:
 			return Vector2(3600.0, 1250.0)
 		if death_pos.x < 12600.0:
 			return Vector2(8900.0, 1365.0)
-		return Vector2(15400.0, 1365.0)
+		if death_pos.x < 22000.0:
+			return Vector2(15400.0, 1365.0)
+		if death_pos.x < 28200.0:
+			return Vector2(24360.0, 1365.0)
+		if death_pos.x < 35000.0:
+			return Vector2(29600.0, 1365.0)
+		if death_pos.x < 43500.0:
+			return Vector2(35577.0, 1365.0)
+		return Vector2(44663.0, 1365.0)
 	if death_pos.y < -50.0:
 		# Upper mountain & cloud-top checkpoints
 		if death_pos.x < 7500.0:
 			return Vector2(2890.0, 224.0)
 		if death_pos.x < 14000.0:
 			return Vector2(10500.0, -118.0)
-		return Vector2(17460.0, -118.0)
+		if death_pos.x < 22000.0:
+			return Vector2(17460.0, -118.0)
+		if death_pos.x < 28200.0:
+			return Vector2(24850.0, -118.0)
+		if death_pos.x < 34400.0:
+			return Vector2(29900.0, -346.0)
+		if death_pos.x < 40500.0:
+			return Vector2(36226.0, -3.0)
+		if death_pos.x < 42800.0:
+			return Vector2(40769.0, -118.0)
+		return Vector2(43011.0, -232.0)
 	# Surface checkpoints
 	if death_pos.x < 6300.0:
 		return Vector2(315.0, 568.0)
@@ -93,7 +128,39 @@ func get_floor_respawn_position(death_pos: Vector2) -> Vector2:
 		return Vector2(7960.0, 568.0)
 	if death_pos.x < 19500.0:
 		return Vector2(14220.0, 568.0)
-	return Vector2(20120.0, 568.0)
+	if death_pos.x < 22200.0:
+		return Vector2(20120.0, 568.0)
+	if death_pos.x < 28200.0:
+		return Vector2(22600.0, 568.0)
+	if death_pos.x < 34220.0:
+		return Vector2(31950.0, 568.0)
+	if death_pos.x < 40500.0:
+		return Vector2(34279.0, 568.0)
+	if death_pos.x < 46700.0:
+		return Vector2(43129.0, 568.0)
+	if death_pos.x < 49800.0:
+		return Vector2(47023.0, 568.0)
+	return Vector2(49973.0, 568.0)
+
+
+func _on_sword_door_lock_entered(body: Node2D) -> void:
+	if body != null and body.is_in_group("player") and not _boss_defeated:
+		if objective_label != null and not _sword_collected:
+			objective_label.text = "Defeat the Forest Guardian to unlock the door."
+
+
+func _on_sword_door_lock_exited(body: Node2D) -> void:
+	if body != null and body.is_in_group("player") and not _boss_defeated:
+		if objective_label != null and not _sword_collected:
+			objective_label.text = "OBJECTIVE: Find the Forest Sword"
+
+
+func _on_level2_boss_defeated() -> void:
+	_boss_defeated = true
+	if sword_room_door != null and sword_room_door.has_method("open"):
+		sword_room_door.open()
+	if objective_label != null and not _sword_collected:
+		objective_label.text = "The Forest Sword room is now open!"
 
 
 func _configure_camera() -> void:

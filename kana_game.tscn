@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c4qpce228r1dp" path="res://Scenes/Environment/BreakableBox.tscn" id="2_vs5qq"]
 [ext_resource type="PackedScene" uid="uid://dh1djrvfx8pyr" path="res://Scenes/Levels/Level_1.tscn" id="3_g7g38"]
-[ext_resource type="PackedScene" uid="uid://vx47hsb5j5wr" path="res://Scenes/Levels/Level_2.tscn" id="3_kyks4"]
+[ext_resource type="PackedScene" uid="uid://7sy55hsxb8yp" path="res://Scenes/Levels/Level_2.tscn" id="3_kyks4"]
 
 [node name="kana game" type="Node2D"]
 

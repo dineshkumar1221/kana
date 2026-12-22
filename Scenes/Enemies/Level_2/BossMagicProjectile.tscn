@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_magic_projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fly_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(377, 704, 81, 53)
+margin = Rect2(61, 12, 123, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fly_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(474, 704, 104, 53)
+margin = Rect2(50, 12, 100, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fly_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(594, 695, 141, 62)
+margin = Rect2(31, 8, 63, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fly_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(751, 710, 140, 47)
+margin = Rect2(32, 15, 64, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fly_5"]
+atlas = ExtResource("2_tex")
+region = Rect2(907, 683, 199, 74)
+margin = Rect2(2, 2, 5, 4)
+filter_clip = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 18.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fly_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fly_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fly_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fly_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fly_5")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[node name="BossMagicProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(0.72, 0.72)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_proj")

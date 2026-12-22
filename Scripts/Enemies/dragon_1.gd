@@ -72,6 +72,7 @@ func _init() -> void:
 	patrol_distance = 140.0
 	contact_damage = 0
 	attack_cooldown = 1.35
+	xp_category = "mini_boss"
 
 
 func _on_enemy_ready() -> void:
@@ -144,10 +145,16 @@ func _on_detection_area_body_entered(body: Node2D) -> void:
 		_set_facing(target_player.global_position.x < global_position.x)
 
 
-func take_damage(amount: int, source_x: float = global_position.x) -> void:
+func take_damage(amount: int, source_x: float = global_position.x, from_ability: bool = false) -> void:
 	if is_dead or _final_one_hp_phase or health <= 1 or amount <= 0:
 		return
-	var applied_damage: int = mini(amount, max_damage_per_hit) if max_damage_per_hit > 0 else amount
+	var applied_damage: int = amount
+	if not from_ability and max_damage_per_hit > 0:
+		var hit_cap: int = max_damage_per_hit
+		var mgr := get_node_or_null("/root/ProgressionManager")
+		if mgr != null and mgr.has_method("is_power_unlocked") and mgr.is_power_unlocked("power_sword"):
+			hit_cap = int(round(float(hit_cap) * 1.25))
+		applied_damage = mini(amount, hit_cap)
 	var max_allowed_damage: int = maxi(0, health - 1)
 	applied_damage = mini(applied_damage, max_allowed_damage)
 	if applied_damage <= 0:
@@ -198,6 +205,7 @@ func _enter_final_one_hp_phase() -> void:
 	fire_breath_area.set_deferred("monitoring", false)
 	if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("idle"):
 		animated_sprite.play("idle")
+	grant_defeat_xp()
 	if not _dialogue_triggered:
 		_dialogue_triggered = true
 		final_phase_reached.emit()

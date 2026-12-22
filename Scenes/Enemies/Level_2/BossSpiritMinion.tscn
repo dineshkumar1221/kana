@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_summoned_spirit.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_float_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(635, 239, 191, 103)
+margin = Rect2(2, 1, 5, 3)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_float_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(842, 249, 77, 93)
+margin = Rect2(59, 6, 119, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_float_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(935, 249, 125, 93)
+margin = Rect2(35, 6, 71, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_float_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(842, 249, 77, 93)
+margin = Rect2(59, 6, 119, 13)
+filter_clip = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spirit"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spirit_dmg"]
+radius = 28.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_float_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_float_3")
+}],
+"loop": true,
+"name": &"float",
+"speed": 8.0
+}]
+
+[node name="BossSpiritMinion" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(0.72, 0.72)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"float"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_spirit")
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+shape = SubResource("CircleShape2D_spirit_dmg")

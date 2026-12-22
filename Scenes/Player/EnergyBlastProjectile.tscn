@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Player/energy_blast_projectile.gd" id="1_blast_gd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blast"]
+radius = 15.0
+
+[sub_resource type="Gradient" id="Gradient_blast_trail"]
+colors = PackedColorArray(0.65, 1, 0.92, 0.95, 0.15, 0.85, 0.45, 0)
+
+[node name="EnergyBlastProjectile" type="Area2D"]
+z_index = 9
+collision_layer = 0
+collision_mask = 69
+script = ExtResource("1_blast_gd")
+
+[node name="BlastSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1, 1)
+
+[node name="TrailParticles" type="CPUParticles2D" parent="."]
+texture_filter = 1
+amount = 14
+lifetime = 0.28
+direction = Vector2(-1, 0)
+spread = 28.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 65.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_blast_trail")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_blast")

@@ -1,0 +1,390 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Levels/level_2_boss_arena.gd" id="1_arena"]
+[ext_resource type="TileSet" uid="uid://eaxuxhm2oca4" path="res://Assets/Tilesets/Level_1/level_1_ground_tileset.tres" id="2_ground_ts"]
+[ext_resource type="Texture2D" uid="uid://cphoamxyn2q30" path="res://Assets/Tilesets/Trees/tree tiles for level one.png" id="3_trees_tex"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/MagicalPortal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://cw5fxqsv5p167" path="res://Scenes/Player/Kana.tscn" id="5_kana"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Health_UI.tscn" id="6_health_ui"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/WindUpdraft.tscn" id="7_wind"]
+[ext_resource type="PackedScene" uid="uid://bb1qcttlevpg3" path="res://Scenes/Environment/Door.tscn" id="8_door"]
+[ext_resource type="Script" path="res://Scripts/Environment/door.gd" id="9_door_gd"]
+[ext_resource type="PackedScene" uid="uid://dldea2avcng0k" path="res://Scenes/Environment/Watchtower.tscn" id="10_watchtower"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/Level_2/Level2Boss.tscn" id="11_boss"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Level_2/Level2Boss_UI.tscn" id="12_boss_ui"]
+
+[sub_resource type="Shader" id="Shader_arena_trees"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float cmax = max(tex.r, max(tex.g, tex.b));
+	float cmin = min(tex.r, min(tex.g, tex.b));
+	if ((cmax - cmin) <= 0.035 && (tex.r > 0.95 || abs(tex.r - 0.80) < 0.035)) {
+		tex.a = 0.0;
+	}
+	COLOR = tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arena_trees"]
+shader = SubResource("Shader_arena_trees")
+
+[sub_resource type="Gradient" id="Gradient_arena_aura"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.7, 1, 0.85, 1, 0.25, 0.92, 0.58, 0.85, 0.1, 0.65, 0.45, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_shrine"]
+size = Vector2(96, 140)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arena_prompt"]
+bg_color = Color(0.05, 0.09, 0.08, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.75, 0.38, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arena_banner"]
+bg_color = Color(0.05, 0.12, 0.10, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.88, 0.56, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword_lock_trig"]
+size = Vector2(260, 260)
+
+[sub_resource type="Gradient" id="Gradient_arena_spores"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.35, 1, 0.65, 0, 0.45, 1, 0.75, 0.75, 0.2, 0.8, 0.5, 0)
+
+[node name="Level2BossArena" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_arena")
+
+[node name="Backdrop" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="Backdrop"]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyColor" type="ColorRect" parent="Backdrop/SkyLayer"]
+offset_left = -800.0
+offset_top = -1400.0
+offset_right = 6800.0
+offset_bottom = 1800.0
+color = Color(0.06, 0.13, 0.13, 1)
+
+[node name="DeepCanopyMist" type="ColorRect" parent="Backdrop/SkyLayer"]
+offset_left = -800.0
+offset_top = 210.0
+offset_right = 6800.0
+offset_bottom = 1800.0
+color = Color(0.11, 0.25, 0.20, 0.48)
+
+[node name="BackgroundRuins" type="Node2D" parent="."]
+modulate = Color(0.75, 0.88, 0.84, 1)
+z_index = -3
+
+[node name="Watchtower_ArenaWest" parent="BackgroundRuins" instance=ExtResource("10_watchtower")]
+position = Vector2(295, 571)
+
+[node name="Watchtower_ArenaCenterL" parent="BackgroundRuins" instance=ExtResource("10_watchtower")]
+position = Vector2(1357, 571)
+
+[node name="Watchtower_ArenaCenterR" parent="BackgroundRuins" instance=ExtResource("10_watchtower")]
+position = Vector2(2891, 571)
+
+[node name="Watchtower_ArenaEast" parent="BackgroundRuins" instance=ExtResource("10_watchtower")]
+position = Vector2(3953, 571)
+
+[node name="Watchtower_Sanctuary" parent="BackgroundRuins" instance=ExtResource("10_watchtower")]
+position = Vector2(5015, 343)
+
+[node name="BackgroundTrees" type="Node2D" parent="."]
+modulate = Color(0.62, 0.80, 0.72, 1)
+z_index = -3
+texture_filter = 1
+material = SubResource("ShaderMaterial_arena_trees")
+
+[node name="ArenaBgTree_1" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(531, 571)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-83, -230)
+region_enabled = true
+region_rect = Rect2(156, 26, 166, 230)
+
+[node name="ArenaBgTree_2" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(1121, 571)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44.5, -112)
+region_enabled = true
+region_rect = Rect2(326, 16, 89, 112)
+
+[node name="ArenaBgTree_3" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(1829, 685)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-83, -230)
+region_enabled = true
+region_rect = Rect2(156, 26, 166, 230)
+
+[node name="ArenaBgTree_4" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(2419, 685)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44, -114)
+region_enabled = true
+region_rect = Rect2(316, 142, 88, 114)
+
+[node name="ArenaBgTree_5" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(3245, 571)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-83, -230)
+region_enabled = true
+region_rect = Rect2(156, 26, 166, 230)
+
+[node name="ArenaBgTree_6" type="Sprite2D" parent="BackgroundTrees"]
+use_parent_material = true
+position = Vector2(3717, 571)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44.5, -112)
+region_enabled = true
+region_rect = Rect2(326, 16, 89, 112)
+
+[node name="Trees" type="Node2D" parent="."]
+z_index = -2
+texture_filter = 1
+material = SubResource("ShaderMaterial_arena_trees")
+
+[node name="EntranceTreeL" type="Sprite2D" parent="Trees"]
+use_parent_material = true
+position = Vector2(177, 571)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44, -114)
+region_enabled = true
+region_rect = Rect2(316, 142, 88, 114)
+
+[node name="ShrineTreeLeft" type="Sprite2D" parent="Trees"]
+use_parent_material = true
+position = Vector2(5133, 343)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44.5, -112)
+region_enabled = true
+region_rect = Rect2(326, 16, 89, 112)
+
+[node name="ShrineTreeRight" type="Sprite2D" parent="Trees"]
+use_parent_material = true
+position = Vector2(5605, 343)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("3_trees_tex")
+centered = false
+offset = Vector2(-44, -114)
+region_enabled = true
+region_rect = Rect2(316, 142, 88, 114)
+
+[node name="AmbientSpores" type="CPUParticles2D" parent="."]
+position = Vector2(2124, 200)
+amount = 45
+lifetime = 3.2
+emission_shape = 3
+emission_rect_extents = Vector2(1800, 420)
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -8)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_arena_spores")
+
+[node name="GroundTileMap" type="TileMap" parent="."]
+texture_filter = 1
+position = Vector2(0, 1)
+tile_set = ExtResource("2_ground_ts")
+format = 2
+layer_0/tile_data = PackedInt32Array(-655360, 0, 0, -655359, 1, 0, -655358, 1, 0, -655357, 1, 0, -655356, 1, 0, -655355, 1, 0, -655354, 1, 0, -655353, 1, 0, -655352, 1, 0, -655351, 1, 0, -655350, 1, 0, -655349, 1, 0, -655348, 1, 0, -655347, 1, 0, -655346, 1, 0, -655345, 1, 0, -655344, 1, 0, -655343, 1, 0, -655342, 1, 0, -655341, 1, 0, -655340, 1, 0, -655339, 1, 0, -655338, 1, 0, -655337, 1, 0, -655336, 1, 0, -655335, 1, 0, -655334, 1, 0, -655333, 1, 0, -655332, 1, 0, -655331, 1, 0, -655330, 1, 0, -655329, 1, 0, -655328, 1, 0, -655327, 1, 0, -655326, 1, 0, -655325, 1, 0, -655324, 1, 0, -655323, 1, 0, -655322, 1, 0, -655321, 1, 0, -655320, 1, 0, -655319, 1, 0, -655318, 1, 0, -655317, 1, 0, -655316, 1, 0, -655315, 1, 0, -655314, 1, 0, -655313, 1, 0, -655312, 1, 0, -655311, 2, 0, -589824, 5, 0, -589823, 4, 0, -589822, 4, 0, -589821, 4, 0, -589820, 4, 0, -589819, 4, 0, -589818, 4, 0, -589817, 4, 0, -589816, 4, 0, -589815, 4, 0, -589814, 4, 0, -589813, 4, 0, -589812, 4, 0, -589811, 4, 0, -589810, 4, 0, -589809, 4, 0, -589808, 4, 0, -589807, 4, 0, -589806, 4, 0, -589805, 4, 0, -589804, 4, 0, -589803, 4, 0, -589802, 4, 0, -589801, 4, 0, -589800, 4, 0, -589799, 4, 0, -589798, 4, 0, -589797, 4, 0, -589796, 4, 0, -589795, 4, 0, -589794, 4, 0, -589793, 4, 0, -589792, 4, 0, -589791, 4, 0, -589790, 4, 0, -589789, 4, 0, -589788, 4, 0, -589787, 4, 0, -589786, 4, 0, -589785, 4, 0, -589784, 4, 0, -589783, 4, 0, -589782, 4, 0, -589781, 4, 0, -589780, 4, 0, -589779, 4, 0, -589778, 4, 0, -589777, 4, 0, -589776, 4, 0, -589775, 3, 0, -524288, 5, 0, -524287, 4, 0, -524286, 4, 0, -524285, 4, 0, -524284, 4, 0, -524283, 4, 0, -524282, 4, 0, -524281, 4, 0, -524280, 4, 0, -524279, 4, 0, -524278, 4, 0, -524277, 4, 0, -524276, 4, 0, -524275, 4, 0, -524274, 4, 0, -524273, 4, 0, -524272, 4, 0, -524271, 4, 0, -524270, 4, 0, -524269, 4, 0, -524268, 4, 0, -524267, 4, 0, -524266, 4, 0, -524265, 4, 0, -524264, 4, 0, -524263, 4, 0, -524262, 4, 0, -524261, 4, 0, -524260, 4, 0, -524259, 4, 0, -524258, 4, 0, -524257, 4, 0, -524256, 4, 0, -524255, 4, 0, -524254, 4, 0, -524253, 4, 0, -524252, 4, 0, -524251, 4, 0, -524250, 4, 0, -524249, 4, 0, -524248, 4, 0, -524247, 4, 0, -524246, 4, 0, -524245, 4, 0, -524244, 4, 0, -524243, 4, 0, -524242, 4, 0, -524241, 4, 0, -524240, 4, 0, -524239, 3, 0, -458752, 5, 0, -458751, 10, 0, -458750, 10, 0, -458749, 10, 0, -458748, 10, 0, -458747, 10, 0, -458746, 10, 0, -458745, 10, 0, -458744, 10, 0, -458743, 10, 0, -458742, 10, 0, -458741, 10, 0, -458740, 10, 0, -458739, 10, 0, -458738, 10, 0, -458737, 10, 0, -458736, 10, 0, -458735, 10, 0, -458734, 10, 0, -458733, 10, 0, -458732, 10, 0, -458731, 10, 0, -458730, 10, 0, -458729, 10, 0, -458728, 10, 0, -458727, 10, 0, -458726, 10, 0, -458725, 10, 0, -458724, 10, 0, -458723, 10, 0, -458722, 10, 0, -458721, 10, 0, -458720, 10, 0, -458719, 10, 0, -458718, 10, 0, -458717, 10, 0, -458716, 10, 0, -458715, 10, 0, -458714, 10, 0, -458713, 10, 0, -458712, 10, 0, -458711, 10, 0, -458710, 10, 0, -458709, 10, 0, -458708, 10, 0, -458707, 10, 0, -458706, 10, 0, -458705, 10, 0, -458704, 10, 0, -458703, 3, 0, -393216, 5, 0, -393181, 3, 0, -393180, 5, 0, -393167, 3, 0, -327680, 5, 0, -327645, 3, 0, -327644, 5, 0, -327631, 3, 0, -262144, 5, 0, -262109, 3, 0, -262108, 5, 0, -262095, 3, 0, -196608, 5, 0, -196573, 3, 0, -196572, 5, 0, -196559, 3, 0, -131072, 5, 0, -131037, 3, 0, -131036, 5, 0, -131023, 3, 0, -65536, 5, 0, -65501, 3, 0, -65500, 5, 0, -65487, 3, 0, 0, 5, 0, 35, 3, 0, 36, 5, 0, 49, 3, 0, 65536, 5, 0, 65551, 6, 0, 65552, 7, 0, 65553, 7, 0, 65554, 7, 0, 65555, 7, 0, 65556, 8, 0, 65571, 3, 0, 65572, 5, 0, 65585, 3, 0, 131072, 5, 0, 131079, 6, 0, 131080, 7, 0, 131081, 7, 0, 131082, 7, 0, 131083, 7, 0, 131084, 8, 0, 131095, 6, 0, 131096, 7, 0, 131097, 7, 0, 131098, 7, 0, 131099, 7, 0, 131100, 8, 0, 131107, 10, 0, 131108, 10, 0, 131121, 3, 0, 196608, 5, 0, 196612, 6, 0, 196613, 8, 0, 196638, 6, 0, 196639, 8, 0, 196649, 11, 0, 196650, 1, 0, 196651, 1, 0, 196652, 1, 0, 196653, 1, 0, 196654, 1, 0, 196655, 1, 0, 196656, 1, 0, 196657, 4, 0, 262144, 5, 0, 262184, 11, 0, 262185, 4, 0, 262186, 4, 0, 262187, 4, 0, 262188, 4, 0, 262189, 4, 0, 262190, 4, 0, 262191, 4, 0, 262192, 4, 0, 262193, 4, 0, 327680, 4, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 327689, 1, 0, 327690, 1, 0, 327691, 1, 0, 327692, 1, 0, 327693, 12, 0, 327702, 11, 0, 327703, 1, 0, 327704, 1, 0, 327705, 1, 0, 327706, 1, 0, 327707, 1, 0, 327708, 1, 0, 327709, 1, 0, 327710, 1, 0, 327711, 1, 0, 327712, 1, 0, 327713, 1, 0, 327714, 1, 0, 327715, 1, 0, 327716, 1, 0, 327717, 1, 0, 327718, 1, 0, 327719, 1, 0, 327720, 4, 0, 327721, 4, 0, 327722, 4, 0, 327723, 4, 0, 327724, 4, 0, 327725, 4, 0, 327726, 4, 0, 327727, 4, 0, 327728, 4, 0, 327729, 4, 0, 393216, 4, 0, 393217, 4, 0, 393218, 4, 0, 393219, 4, 0, 393220, 4, 0, 393221, 4, 0, 393222, 4, 0, 393223, 4, 0, 393224, 4, 0, 393225, 4, 0, 393226, 4, 0, 393227, 4, 0, 393228, 4, 0, 393229, 4, 0, 393230, 1, 0, 393231, 1, 0, 393232, 1, 0, 393233, 1, 0, 393234, 1, 0, 393235, 1, 0, 393236, 1, 0, 393237, 1, 0, 393238, 4, 0, 393239, 4, 0, 393240, 4, 0, 393241, 4, 0, 393242, 4, 0, 393243, 4, 0, 393244, 4, 0, 393245, 4, 0, 393246, 4, 0, 393247, 4, 0, 393248, 4, 0, 393249, 4, 0, 393250, 4, 0, 393251, 4, 0, 393252, 4, 0, 393253, 4, 0, 393254, 4, 0, 393255, 4, 0, 393256, 4, 0, 393257, 4, 0, 393258, 4, 0, 393259, 4, 0, 393260, 4, 0, 393261, 4, 0, 393262, 4, 0, 393263, 4, 0, 393264, 4, 0, 393265, 4, 0, 458752, 4, 0, 458753, 4, 0, 458754, 4, 0, 458755, 4, 0, 458756, 4, 0, 458757, 4, 0, 458758, 4, 0, 458759, 4, 0, 458760, 4, 0, 458761, 4, 0, 458762, 4, 0, 458763, 4, 0, 458764, 4, 0, 458765, 4, 0, 458766, 4, 0, 458767, 4, 0, 458768, 4, 0, 458769, 4, 0, 458770, 4, 0, 458771, 4, 0, 458772, 4, 0, 458773, 4, 0, 458774, 4, 0, 458775, 4, 0, 458776, 4, 0, 458777, 4, 0, 458778, 4, 0, 458779, 4, 0, 458780, 4, 0, 458781, 4, 0, 458782, 4, 0, 458783, 4, 0, 458784, 4, 0, 458785, 4, 0, 458786, 4, 0, 458787, 4, 0, 458788, 4, 0, 458789, 4, 0, 458790, 4, 0, 458791, 4, 0, 458792, 4, 0, 458793, 4, 0, 458794, 4, 0, 458795, 4, 0, 458796, 4, 0, 458797, 4, 0, 458798, 4, 0, 458799, 4, 0, 458800, 4, 0, 458801, 4, 0, 524288, 4, 0, 524289, 4, 0, 524290, 4, 0, 524291, 4, 0, 524292, 4, 0, 524293, 4, 0, 524294, 4, 0, 524295, 4, 0, 524296, 4, 0, 524297, 4, 0, 524298, 4, 0, 524299, 4, 0, 524300, 4, 0, 524301, 4, 0, 524302, 4, 0, 524303, 4, 0, 524304, 4, 0, 524305, 4, 0, 524306, 4, 0, 524307, 4, 0, 524308, 4, 0, 524309, 4, 0, 524310, 4, 0, 524311, 4, 0, 524312, 4, 0, 524313, 4, 0, 524314, 4, 0, 524315, 4, 0, 524316, 4, 0, 524317, 4, 0, 524318, 4, 0, 524319, 4, 0, 524320, 4, 0, 524321, 4, 0, 524322, 4, 0, 524323, 4, 0, 524324, 4, 0, 524325, 4, 0, 524326, 4, 0, 524327, 4, 0, 524328, 4, 0, 524329, 4, 0, 524330, 4, 0, 524331, 4, 0, 524332, 4, 0, 524333, 4, 0, 524334, 4, 0, 524335, 4, 0, 524336, 4, 0, 524337, 4, 0, 589824, 4, 0, 589825, 4, 0, 589826, 4, 0, 589827, 4, 0, 589828, 4, 0, 589829, 4, 0, 589830, 4, 0, 589831, 4, 0, 589832, 4, 0, 589833, 4, 0, 589834, 4, 0, 589835, 4, 0, 589836, 4, 0, 589837, 4, 0, 589838, 4, 0, 589839, 4, 0, 589840, 4, 0, 589841, 4, 0, 589842, 4, 0, 589843, 4, 0, 589844, 4, 0, 589845, 4, 0, 589846, 4, 0, 589847, 4, 0, 589848, 4, 0, 589849, 4, 0, 589850, 4, 0, 589851, 4, 0, 589852, 4, 0, 589853, 4, 0, 589854, 4, 0, 589855, 4, 0, 589856, 4, 0, 589857, 4, 0, 589858, 4, 0, 589859, 4, 0, 589860, 4, 0, 589861, 4, 0, 589862, 4, 0, 589863, 4, 0, 589864, 4, 0, 589865, 4, 0, 589866, 4, 0, 589867, 4, 0, 589868, 4, 0, 589869, 4, 0, 589870, 4, 0, 589871, 4, 0, 589872, 4, 0, 589873, 4, 0)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="ArenaWindW" parent="Obstacles" instance=ExtResource("7_wind")]
+position = Vector2(767, 571)
+updraft_width = 125.0
+updraft_height = 420.0
+lift_speed = -620.0
+
+[node name="ArenaWindE" parent="Obstacles" instance=ExtResource("7_wind")]
+position = Vector2(3481, 571)
+updraft_width = 125.0
+updraft_height = 420.0
+lift_speed = -620.0
+
+[node name="SwordRoomDoor" parent="Obstacles" instance=ExtResource("8_door")]
+position = Vector2(4189, 571)
+scale = Vector2(1.22, 1.22)
+script = ExtResource("9_door_gd")
+required_key_id = "__boss_defeated__"
+open_on_key_acquired = false
+
+[node name="SwordDoorLockTrigger" type="Area2D" parent="Obstacles"]
+position = Vector2(4024, 460)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/SwordDoorLockTrigger"]
+shape = SubResource("RectangleShape2D_sword_lock_trig")
+
+[node name="ArrivalPortal" parent="." instance=ExtResource("4_portal")]
+position = Vector2(210, 571)
+is_arrival_only = true
+
+[node name="ForestSwordShrine" type="Node2D" parent="."]
+position = Vector2(5369, 343)
+
+[node name="GlowSprite" type="Sprite2D" parent="ForestSwordShrine"]
+texture_filter = 1
+position = Vector2(0, -88)
+scale = Vector2(2.2, 2.2)
+
+[node name="PedestalSprite" type="Sprite2D" parent="ForestSwordShrine"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(2, 2)
+
+[node name="SwordSprite" type="Sprite2D" parent="ForestSwordShrine"]
+texture_filter = 1
+position = Vector2(0, -88)
+scale = Vector2(2, 2)
+
+[node name="SwordAura" type="CPUParticles2D" parent="ForestSwordShrine"]
+position = Vector2(0, -86)
+amount = 26
+lifetime = 1.6
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 14.0
+initial_velocity_max = 38.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_arena_aura")
+
+[node name="SwordDestinationArea" type="Area2D" parent="ForestSwordShrine"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ForestSwordShrine/SwordDestinationArea"]
+position = Vector2(0, -70)
+shape = SubResource("RectangleShape2D_arena_shrine")
+
+[node name="PromptLabel" type="Label" parent="ForestSwordShrine"]
+visible = false
+offset_left = -195.0
+offset_top = -195.0
+offset_right = 195.0
+offset_bottom = -157.0
+theme_override_colors/font_color = Color(0.75, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_arena_prompt")
+text = "Ancient Stone Altar — The Forest Sword awaits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(320, 568)
+
+[node name="Kana" parent="." instance=ExtResource("5_kana")]
+position = Vector2(320, 568)
+
+[node name="Health_UI" parent="." instance=ExtResource("6_health_ui")]
+
+[node name="ArenaBannerUI" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="TopMargin" type="MarginContainer" parent="ArenaBannerUI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.0
+offset_top = 16.0
+offset_right = 230.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ArenaBannerUI/TopMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arena_banner")
+
+[node name="MarginContainer" type="MarginContainer" parent="ArenaBannerUI/TopMargin/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="TitleLabel" type="Label" parent="ArenaBannerUI/TopMargin/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 1, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "ENTER THE FOREST SANCTUM TO FACE THE BOSS"
+horizontal_alignment = 1
+
+[node name="FadeInRect" type="ColorRect" parent="ArenaBannerUI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Level2Boss_UI" parent="." instance=ExtResource("12_boss_ui")]
+show_x_min = 720.0
+show_x_max = 4250.0
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="level 2 boss" parent="Enemies" instance=ExtResource("11_boss")]
+position = Vector2(2183, 685)
+arena_left_x = 160.0
+arena_right_x = 4080.0
+arena_floor_y = 571.0
+engage_min_x = 720.0
+engagement_distance = 1750.0

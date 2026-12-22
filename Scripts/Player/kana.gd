@@ -7,8 +7,13 @@ signal health_changed(new_health: int, max_health: int)
 signal sprint_changed(new_sprint: float, max_sprint: float)
 signal coins_changed(new_coins: int)
 signal key_acquired(key_count: int, key_id: String)
+signal ability_state_changed
 signal died
 signal respawned(spawn_pos: Vector2)
+
+const ENERGY_BLAST_SCENE: PackedScene = preload("res://Scenes/Player/EnergyBlastProjectile.tscn")
+const MAGIC_SHIELD_SCRIPT: Script = preload("res://Scripts/Player/magic_shield_aura.gd")
+const ULTIMATE_FOREST_SCRIPT: Script = preload("res://Scripts/Player/ultimate_forest_power.gd")
 
 @export var move_speed: float = 280.0
 @export var sprint_speed: float = 560.0
@@ -20,6 +25,7 @@ signal respawned(spawn_pos: Vector2)
 @export var test_infinite_fly: bool = false
 @export var fly_speed: float = 420.0
 @export var max_health: int = 100
+@export var base_attack_damage: int = 25
 @export var attack_damage: int = 25
 @export var attack_cooldown: float = 0.25
 @export var damage_cooldown: float = 0.8
@@ -27,6 +33,15 @@ signal respawned(spawn_pos: Vector2)
 @export var regen_amount: int = 5
 @export var death_enabled: bool = false
 @export var respawn_delay: float = 0.8
+@export var energy_blast_damage: int = 15
+@export var enhanced_energy_blast_damage: int = 25
+@export var energy_blast_cooldown: float = 3.0
+@export var magic_shield_duration: float = 5.0
+@export var magic_shield_cooldown: float = 15.0
+@export var shield_damage_multiplier: float = 0.5
+@export var ultimate_forest_damage: int = 35
+@export var ultimate_forest_radius: float = 230.0
+@export var ultimate_forest_cooldown: float = 15.0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var is_attacking: bool = false
@@ -55,6 +70,15 @@ var _fly_toggle_was_pressed: bool = false
 var _sprint_exhausted: bool = false
 var _respawn_timer: float = 0.0
 var _initial_spawn_position: Vector2 = Vector2.ZERO
+var _energy_blast_cd: float = 0.0
+var _magic_shield_cd: float = 0.0
+var _magic_shield_timer: float = 0.0
+var _ultimate_forest_cd: float = 0.0
+var _is_casting_blast: bool = false
+var _blast_cast_timer: float = 0.0
+var _is_casting_ultimate: bool = false
+var _ultimate_cast_timer: float = 0.0
+var _shield_aura: Node2D = null
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 var sword_hitbox: Area2D
@@ -70,6 +94,7 @@ func _ready() -> void:
 	collision_mask |= 88
 	_ensure_health_component()
 	_ensure_sword_hitbox()
+	_ensure_shield_aura()
 	animated_sprite.animation_finished.connect(_on_animated_sprite_animation_finished)
 	sword_hitbox.body_entered.connect(_on_sword_hitbox_body_entered)
 	sword_hitbox.monitoring = false
@@ -77,12 +102,15 @@ func _ready() -> void:
 	_jumps_remaining = max_jumps
 	sprint_energy = max_sprint
 	_sprint_exhausted = false
+	_bind_progression_manager()
+	_sync_power_sword_upgrade()
 	health_changed.emit(health, max_health)
 	sprint_changed.emit(sprint_energy, max_sprint)
 	coins_changed.emit(coins)
 	call_deferred("_ensure_health_ui")
 	call_deferred("_ensure_sprint_ui")
 	call_deferred("_ensure_coin_ui")
+	call_deferred("_ensure_progression_ui")
 	call_deferred("_ensure_doors_scripted")
 	var pause_mgr := get_node_or_null("/root/PauseMenuManager")
 	if pause_mgr != null and pause_mgr.has_method("restore_player_progress"):
@@ -99,6 +127,48 @@ func _ensure_sprint_ui() -> void:
 
 func _ensure_coin_ui() -> void:
 	_ensure_ui_scene("coin_ui", "res://Scenes/UI/Coin_UI.tscn", "Coin_UI")
+
+
+func _ensure_progression_ui() -> void:
+	_ensure_ui_scene("progression_ui", "res://Scenes/UI/Progression_UI.tscn", "Progression_UI")
+
+
+func _bind_progression_manager() -> void:
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr == null:
+		return
+	if mgr.has_signal("power_unlocked") and not mgr.power_unlocked.is_connected(_on_progression_power_unlocked):
+		mgr.power_unlocked.connect(_on_progression_power_unlocked)
+	if mgr.has_signal("progression_loaded") and not mgr.progression_loaded.is_connected(_sync_power_sword_upgrade):
+		mgr.progression_loaded.connect(_sync_power_sword_upgrade)
+	if mgr.has_signal("progression_reset") and not mgr.progression_reset.is_connected(_sync_power_sword_upgrade):
+		mgr.progression_reset.connect(_sync_power_sword_upgrade)
+
+
+func _on_progression_power_unlocked(power_info: Dictionary) -> void:
+	var pid: String = str(power_info.get("id", ""))
+	if pid == "power_sword":
+		_sync_power_sword_upgrade()
+		_play_power_sword_activation_fx()
+	ability_state_changed.emit()
+
+
+func _sync_power_sword_upgrade() -> void:
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	var unlocked: bool = mgr != null and mgr.has_method("is_power_unlocked") and mgr.is_power_unlocked("power_sword")
+	attack_damage = int(round(float(base_attack_damage) * 1.25)) if unlocked else base_attack_damage
+	ability_state_changed.emit()
+
+
+func _ensure_shield_aura() -> void:
+	if _shield_aura != null and is_instance_valid(_shield_aura):
+		return
+	if MAGIC_SHIELD_SCRIPT != null:
+		_shield_aura = MAGIC_SHIELD_SCRIPT.new() as Node2D
+		if _shield_aura != null:
+			_shield_aura.name = "MagicShieldAura"
+			_shield_aura.position = Vector2(0.0, -54.0)
+			add_child(_shield_aura)
 
 
 func _ensure_ui_scene(group_name: String, scene_path: String, node_name: String) -> void:
@@ -152,6 +222,7 @@ func _physics_process(delta: float) -> void:
 		_attack_cooldown_timer = maxf(0.0, _attack_cooldown_timer - delta)
 	if _damage_flash_timer > 0.0:
 		_damage_flash_timer = maxf(0.0, _damage_flash_timer - delta)
+	_tick_ability_timers(delta)
 
 	if test_infinite_fly:
 		var fly_pressed: bool = Input.is_key_pressed(KEY_F)
@@ -179,6 +250,8 @@ func _physics_process(delta: float) -> void:
 
 	if is_dialogue_locked:
 		is_attacking = false
+		_is_casting_blast = false
+		_is_casting_ultimate = false
 		sword_hitbox.monitoring = false
 		_hit_targets_this_swing.clear()
 		velocity.x = move_toward(velocity.x, 0.0, move_speed)
@@ -202,17 +275,24 @@ func _physics_process(delta: float) -> void:
 	elif animated_sprite.modulate != Color.WHITE:
 		animated_sprite.modulate = Color.WHITE
 
-	# Trigger melee attack when pressing Attack (J) if cooldown elapsed.
+	# Trigger melee attack or unlocked Progression Powers via configurable InputMap actions.
 	if Input.is_action_just_pressed("attack") and can_attack():
 		_start_attack()
+	if InputMap.has_action("power_energy_blast") and Input.is_action_just_pressed("power_energy_blast"):
+		_try_cast_energy_blast()
+	if InputMap.has_action("power_magic_shield") and Input.is_action_just_pressed("power_magic_shield"):
+		_try_activate_magic_shield()
+	if InputMap.has_action("power_ultimate_forest") and Input.is_action_just_pressed("power_ultimate_forest"):
+		_try_cast_ultimate_forest()
 
 	# Read left/right movement input (A/Left, D/Right) and 5s limited sprint (Shift).
 	var direction: float = Input.get_axis("move_left", "move_right")
+	var action_locked: bool = is_attacking or _is_casting_blast or _is_casting_ultimate
 	var shift_held: bool = (InputMap.has_action("sprint") and Input.is_action_pressed("sprint")) or Input.is_key_pressed(KEY_SHIFT)
 	if not shift_held and _sprint_exhausted and sprint_energy > 0.0:
 		_sprint_exhausted = false
 
-	var can_sprint: bool = not _sprint_exhausted and sprint_energy > 0.0 and not is_attacking and direction != 0.0
+	var can_sprint: bool = not _sprint_exhausted and sprint_energy > 0.0 and not action_locked and direction != 0.0
 	var is_sprinting: bool = shift_held and can_sprint
 	var prev_sprint: float = sprint_energy
 
@@ -248,16 +328,18 @@ func _physics_process(delta: float) -> void:
 		elif _jumps_remaining >= max_jumps:
 			_jumps_remaining = maxi(0, max_jumps - 1)
 
-		if Input.is_action_just_pressed("jump") and not is_attacking and (test_infinite_fly or _jumps_remaining > 0):
+		if Input.is_action_just_pressed("jump") and not action_locked and (test_infinite_fly or _jumps_remaining > 0):
 			velocity.y = jump_velocity
 			if not test_infinite_fly:
 				_jumps_remaining -= 1
-		elif test_infinite_fly and not is_attacking and not is_on_floor() and Input.is_action_pressed("jump"):
+		elif test_infinite_fly and not action_locked and not is_on_floor() and Input.is_action_pressed("jump"):
 			velocity.y = minf(velocity.y, -fly_speed)
 
 	if is_attacking:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed)
 		_update_sword_hitbox()
+	elif _is_casting_blast or _is_casting_ultimate:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed)
 	elif direction != 0.0:
 		velocity.x = direction * active_speed
 		animated_sprite.flip_h = direction < 0.0
@@ -271,7 +353,30 @@ func _physics_process(delta: float) -> void:
 
 
 func can_attack() -> bool:
-	return not is_dead and not is_dialogue_locked and not is_attacking and _attack_cooldown_timer <= 0.0
+	return not is_dead and not is_dialogue_locked and not is_attacking and not _is_casting_blast and not _is_casting_ultimate and _attack_cooldown_timer <= 0.0
+
+
+func is_magic_shield_active() -> bool:
+	return not is_dead and _magic_shield_timer > 0.0
+
+
+func get_ability_hud_state() -> Dictionary:
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	return {
+		"blast_unlocked": mgr != null and mgr.is_power_unlocked("energy_blast"),
+		"blast_enhanced": mgr != null and mgr.is_power_unlocked("enhanced_energy_blast"),
+		"blast_cd": _energy_blast_cd,
+		"blast_max_cd": energy_blast_cooldown,
+		"shield_unlocked": mgr != null and mgr.is_power_unlocked("magic_shield"),
+		"shield_active": is_magic_shield_active(),
+		"shield_remaining": _magic_shield_timer,
+		"shield_cd": _magic_shield_cd,
+		"shield_max_cd": magic_shield_cooldown,
+		"sword_unlocked": mgr != null and mgr.is_power_unlocked("power_sword"),
+		"ultimate_unlocked": mgr != null and mgr.is_power_unlocked("ultimate_forest_power"),
+		"ultimate_cd": _ultimate_forest_cd,
+		"ultimate_max_cd": ultimate_forest_cooldown,
+	}
 
 
 func set_dialogue_locked(locked: bool) -> void:
@@ -291,8 +396,15 @@ func set_dialogue_locked(locked: bool) -> void:
 func take_damage(amount: int, source_x: float = global_position.x, bypass_cooldown: bool = false, knockback_scale: float = 1.0) -> void:
 	if is_dead or is_dialogue_locked or health_component == null:
 		return
-	if not health_component.take_damage(amount, source_x, bypass_cooldown):
+	var mitigated_amount: int = amount
+	var blocked_by_shield: bool = false
+	if is_magic_shield_active() and amount > 0:
+		mitigated_amount = maxi(1, int(round(float(amount) * shield_damage_multiplier)))
+		blocked_by_shield = true
+	if not health_component.take_damage(mitigated_amount, source_x, bypass_cooldown):
 		return
+	if blocked_by_shield:
+		_spawn_shield_absorb_fx()
 	if bypass_cooldown:
 		_damage_flash_timer = 0.25
 
@@ -382,6 +494,11 @@ func _on_health_component_defeated() -> void:
 
 	is_dead = true
 	is_attacking = false
+	_is_casting_blast = false
+	_is_casting_ultimate = false
+	_magic_shield_timer = 0.0
+	if _shield_aura != null and _shield_aura.has_method("deactivate"):
+		_shield_aura.deactivate()
 	_respawn_timer = respawn_delay
 	sword_hitbox.set_deferred("monitoring", false)
 	_hit_targets_this_swing.clear()
@@ -406,12 +523,21 @@ func _respawn_at_floor_start() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
 	is_attacking = false
+	_is_casting_blast = false
+	_is_casting_ultimate = false
 	is_flying = false
 	_jumps_remaining = max_jumps
 	_regen_timer = 0.0
 	_damage_flash_timer = 0.0
 	_attack_cooldown_timer = 0.0
+	_energy_blast_cd = 0.0
+	_magic_shield_cd = 0.0
+	_magic_shield_timer = 0.0
+	_ultimate_forest_cd = 0.0
 	_respawn_timer = 0.0
+	if _shield_aura != null and _shield_aura.has_method("deactivate"):
+		_shield_aura.deactivate()
+	ability_state_changed.emit()
 
 	animated_sprite.modulate = Color.WHITE
 	animated_sprite.speed_scale = 1.0
@@ -437,12 +563,209 @@ func _respawn_at_floor_start() -> void:
 
 
 func _start_attack() -> void:
+	_sync_power_sword_upgrade()
 	is_attacking = true
 	_broke_box_this_swing = false
 	_hit_targets_this_swing.clear()
 	_sync_sword_facing()
 	animated_sprite.speed_scale = 1.0
 	animated_sprite.play("attack")
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr != null and mgr.has_method("is_power_unlocked") and mgr.is_power_unlocked("power_sword"):
+		_spawn_power_sword_trail()
+
+
+func _tick_ability_timers(delta: float) -> void:
+	var changed: bool = false
+	if _energy_blast_cd > 0.0:
+		_energy_blast_cd = maxf(0.0, _energy_blast_cd - delta)
+		changed = true
+	if _magic_shield_cd > 0.0:
+		_magic_shield_cd = maxf(0.0, _magic_shield_cd - delta)
+		changed = true
+	if _ultimate_forest_cd > 0.0:
+		_ultimate_forest_cd = maxf(0.0, _ultimate_forest_cd - delta)
+		changed = true
+	if _magic_shield_timer > 0.0:
+		_magic_shield_timer = maxf(0.0, _magic_shield_timer - delta)
+		if _shield_aura != null and _shield_aura.has_method("update_timer"):
+			_shield_aura.update_timer(_magic_shield_timer)
+		if _magic_shield_timer <= 0.0 and _shield_aura != null and _shield_aura.has_method("deactivate"):
+			_shield_aura.deactivate()
+		changed = true
+	if _is_casting_blast:
+		_blast_cast_timer -= delta
+		if _blast_cast_timer <= 0.0:
+			_is_casting_blast = false
+			animated_sprite.speed_scale = 1.0
+	if _is_casting_ultimate:
+		_ultimate_cast_timer -= delta
+		if _ultimate_cast_timer <= 0.0:
+			_is_casting_ultimate = false
+			animated_sprite.speed_scale = 1.0
+	if changed:
+		ability_state_changed.emit()
+
+
+func _try_cast_energy_blast() -> void:
+	if is_dead or is_dialogue_locked or is_attacking or _is_casting_blast or _is_casting_ultimate:
+		return
+	if _energy_blast_cd > 0.0:
+		return
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr == null or not mgr.has_method("is_power_unlocked") or not mgr.is_power_unlocked("energy_blast"):
+		return
+	if ENERGY_BLAST_SCENE == null or get_parent() == null:
+		return
+
+	var enhanced: bool = mgr.is_power_unlocked("enhanced_energy_blast")
+	var dmg: int = enhanced_energy_blast_damage if enhanced else energy_blast_damage
+	var facing_dir: float = -1.0 if animated_sprite.flip_h else 1.0
+
+	_is_casting_blast = true
+	_blast_cast_timer = 0.24
+	_energy_blast_cd = energy_blast_cooldown
+	sword_hitbox.monitoring = false
+	_sync_sword_facing()
+	animated_sprite.speed_scale = 1.35
+	animated_sprite.play("attack")
+
+	var proj := ENERGY_BLAST_SCENE.instantiate() as Node2D
+	if proj != null:
+		get_parent().add_child(proj)
+		proj.global_position = global_position + Vector2(facing_dir * 46.0, -54.0)
+		if proj.has_method("setup"):
+			proj.setup(Vector2(facing_dir, 0.0), dmg, enhanced, self)
+
+	ability_state_changed.emit()
+
+
+func _try_activate_magic_shield() -> void:
+	if is_dead or is_dialogue_locked or _is_casting_ultimate:
+		return
+	if _magic_shield_timer > 0.0 or _magic_shield_cd > 0.0:
+		return
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr == null or not mgr.has_method("is_power_unlocked") or not mgr.is_power_unlocked("magic_shield"):
+		return
+
+	_ensure_shield_aura()
+	_magic_shield_timer = magic_shield_duration
+	_magic_shield_cd = magic_shield_cooldown
+	if _shield_aura != null and _shield_aura.has_method("activate"):
+		_shield_aura.activate(magic_shield_duration)
+	ability_state_changed.emit()
+
+
+func _try_cast_ultimate_forest() -> void:
+	if is_dead or is_dialogue_locked or is_attacking or _is_casting_blast or _is_casting_ultimate:
+		return
+	if _ultimate_forest_cd > 0.0:
+		return
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr == null or not mgr.has_method("is_power_unlocked") or not mgr.is_power_unlocked("ultimate_forest_power"):
+		return
+	if ULTIMATE_FOREST_SCRIPT == null or get_parent() == null:
+		return
+
+	_is_casting_ultimate = true
+	_ultimate_cast_timer = 1.05
+	_ultimate_forest_cd = ultimate_forest_cooldown
+	sword_hitbox.monitoring = false
+	animated_sprite.speed_scale = 0.65
+	animated_sprite.play("attack")
+
+	var burst := ULTIMATE_FOREST_SCRIPT.new() as Node2D
+	if burst != null:
+		burst.global_position = global_position + Vector2(0.0, -48.0)
+		get_parent().add_child(burst)
+		if burst.has_method("setup"):
+			burst.setup(self, ultimate_forest_damage, ultimate_forest_radius)
+
+	ability_state_changed.emit()
+
+
+func _spawn_shield_absorb_fx() -> void:
+	if not is_inside_tree():
+		return
+	var spark := CPUParticles2D.new()
+	spark.z_index = 12
+	spark.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	spark.one_shot = true
+	spark.explosiveness = 1.0
+	spark.amount = 14
+	spark.lifetime = 0.3
+	spark.spread = 180.0
+	spark.gravity = Vector2.ZERO
+	spark.initial_velocity_min = 60.0
+	spark.initial_velocity_max = 140.0
+	spark.scale_amount_min = 2.0
+	spark.scale_amount_max = 4.0
+	spark.color = Color(0.45, 1.0, 0.92, 1.0)
+	spark.position = Vector2(0.0, -54.0)
+	add_child(spark)
+	spark.emitting = true
+	var t := spark.create_tween()
+	t.tween_interval(0.4)
+	t.tween_callback(spark.queue_free)
+
+
+func _play_power_sword_activation_fx() -> void:
+	if not is_inside_tree():
+		return
+	var surge := CPUParticles2D.new()
+	surge.z_index = 12
+	surge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	surge.one_shot = true
+	surge.explosiveness = 0.95
+	surge.amount = 24
+	surge.lifetime = 0.45
+	surge.spread = 180.0
+	surge.gravity = Vector2(0, -40)
+	surge.initial_velocity_min = 75.0
+	surge.initial_velocity_max = 175.0
+	surge.scale_amount_min = 2.5
+	surge.scale_amount_max = 5.5
+	surge.color = Color(0.32, 1.0, 0.65, 1.0)
+	surge.position = Vector2(0.0, -54.0)
+	add_child(surge)
+	surge.emitting = true
+	var t := surge.create_tween()
+	t.tween_interval(0.6)
+	t.tween_callback(surge.queue_free)
+
+
+func _spawn_power_sword_trail() -> void:
+	if not is_inside_tree() or get_parent() == null:
+		return
+	var facing_dir: float = -1.0 if animated_sprite.flip_h else 1.0
+	var trail := _PowerSwordTrailFX.new()
+	trail.facing = facing_dir
+	trail.global_position = global_position + Vector2(facing_dir * 42.0, -56.0)
+	trail.z_index = 11
+	get_parent().add_child(trail)
+
+	var sparks := CPUParticles2D.new()
+	sparks.z_index = 11
+	sparks.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sparks.one_shot = true
+	sparks.explosiveness = 0.85
+	sparks.amount = 10
+	sparks.lifetime = 0.25
+	sparks.direction = Vector2(facing_dir, -0.2)
+	sparks.spread = 45.0
+	sparks.gravity = Vector2.ZERO
+	sparks.initial_velocity_min = 70.0
+	sparks.initial_velocity_max = 150.0
+	sparks.scale_amount_min = 2.0
+	sparks.scale_amount_max = 4.0
+	sparks.color = Color(0.35, 1.0, 0.72, 1.0)
+	sparks.global_position = global_position + Vector2(facing_dir * 52.0, -56.0)
+	get_parent().add_child(sparks)
+	sparks.emitting = true
+	var t := sparks.create_tween()
+	t.tween_interval(0.35)
+	t.tween_callback(sparks.queue_free)
 
 
 func _sync_sword_facing() -> void:
@@ -491,7 +814,7 @@ func _try_damage_body(body: Node) -> void:
 
 
 func _update_animation(direction: float, is_sprinting: bool = false) -> void:
-	if is_attacking or is_dead:
+	if is_attacking or _is_casting_blast or _is_casting_ultimate or is_dead:
 		return
 
 	if direction != 0.0:
@@ -506,8 +829,38 @@ func _update_animation(direction: float, is_sprinting: bool = false) -> void:
 
 func _on_animated_sprite_animation_finished() -> void:
 	if animated_sprite.animation == "attack":
+		if _is_casting_blast:
+			_is_casting_blast = false
+			animated_sprite.speed_scale = 1.0
+		if _is_casting_ultimate:
+			return
 		is_attacking = false
 		_broke_box_this_swing = false
 		_attack_cooldown_timer = attack_cooldown
 		sword_hitbox.monitoring = false
 		_hit_targets_this_swing.clear()
+
+
+class _PowerSwordTrailFX extends Node2D:
+	var facing: float = 1.0
+	var _t: float = 0.0
+	const DURATION := 0.24
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= DURATION:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var r: float = _t / DURATION
+		var alpha: float = 1.0 - r
+		var start_ang: float = (-1.15 if facing > 0.0 else PI + 1.15)
+		var end_ang: float = (1.05 if facing > 0.0 else PI - 1.05)
+		if facing < 0.0:
+			var tmp := start_ang
+			start_ang = end_ang
+			end_ang = tmp
+		draw_arc(Vector2.ZERO, 44.0 + r * 10.0, start_ang, end_ang, 18, Color(0.28, 1.0, 0.65, 0.85 * alpha), 7.0 * (1.0 - r * 0.5))
+		draw_arc(Vector2.ZERO, 38.0 + r * 8.0, start_ang, end_ang, 16, Color(0.75, 1.0, 0.94, 0.9 * alpha), 3.0)

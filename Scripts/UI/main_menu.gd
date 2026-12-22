@@ -7,6 +7,7 @@ signal resume_requested
 
 const LEVEL_1_SCENE_PATH := "res://Scenes/Levels/Level_1.tscn"
 const LEVEL_2_SCENE_PATH := "res://Scenes/Levels/Level_2.tscn"
+const LEVEL_2_BOSS_ARENA_SCENE_PATH := "res://Scenes/Levels/Level2BossArena.tscn"
 const BASE_VIEWPORT_SIZE := Vector2(1147.0, 648.0)
 
 const CONTROL_ACTIONS := [
@@ -15,6 +16,9 @@ const CONTROL_ACTIONS := [
 	{"action": "jump", "label": "Jump", "defaults": [KEY_SPACE]},
 	{"action": "attack", "label": "Attack", "defaults": [KEY_J]},
 	{"action": "sprint", "label": "Sprint", "defaults": [KEY_SHIFT]},
+	{"action": "power_energy_blast", "label": "Energy Blast", "defaults": [KEY_K]},
+	{"action": "power_magic_shield", "label": "Magic Shield", "defaults": [KEY_L]},
+	{"action": "power_ultimate_forest", "label": "Ultimate Forest", "defaults": [KEY_U]},
 ]
 
 @export_file("*.tscn") var level_1_scene_path: String = LEVEL_1_SCENE_PATH
@@ -28,6 +32,8 @@ const CONTROL_ACTIONS := [
 @onready var level_select_section: VBoxContainer = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection
 @onready var level_1_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/LevelButtonsHBox/Level1Button
 @onready var level_2_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/LevelButtonsHBox/Level2Button
+@onready var from_start_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/StartModeButtonsHBox/FromStartButton
+@onready var fight_boss_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/StartModeButtonsHBox/FightBossButton
 @onready var play_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/PlayButton
 @onready var volume_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/VolumeButton
 @onready var control_button: Button = $UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/ControlButton
@@ -49,6 +55,7 @@ var _is_pause_overlay: bool = false
 var _listening_action: String = ""
 var _action_buttons: Dictionary = {}
 var _selected_level: int = 1
+var _start_at_boss: bool = false
 var _selected_btn_style: StyleBox = null
 var _normal_btn_style: StyleBox = null
 
@@ -81,6 +88,10 @@ func _ready() -> void:
 		level_1_button.pressed.connect(_on_level_1_pressed)
 	if level_2_button != null:
 		level_2_button.pressed.connect(_on_level_2_pressed)
+	if from_start_button != null:
+		from_start_button.pressed.connect(_on_from_start_pressed)
+	if fight_boss_button != null:
+		fight_boss_button.pressed.connect(_on_fight_boss_pressed)
 	play_button.pressed.connect(_on_play_pressed)
 	volume_button.pressed.connect(_on_volume_pressed)
 	control_button.pressed.connect(_on_control_pressed)
@@ -148,7 +159,7 @@ func open_as_pause_overlay() -> void:
 
 func set_menu_buttons_interactive(enabled: bool) -> void:
 	var mode: Control.FocusMode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
-	for btn in [level_1_button, level_2_button, play_button, volume_button, control_button, exit_button, volume_back_button, reset_controls_button, control_back_button]:
+	for btn in [level_1_button, level_2_button, from_start_button, fight_boss_button, play_button, volume_button, control_button, exit_button, volume_back_button, reset_controls_button, control_back_button]:
 		if btn != null:
 			btn.disabled = not enabled
 			btn.focus_mode = mode
@@ -161,12 +172,23 @@ func select_starting_level(level_number: int) -> void:
 	_update_level_selection_ui()
 
 
+func select_fight_boss_mode(enabled: bool) -> void:
+	_start_at_boss = enabled
+	_update_level_selection_ui()
+
+
 func get_selected_level() -> int:
 	return _selected_level
 
 
+func is_fight_boss_selected() -> bool:
+	return _start_at_boss
+
+
 func get_selected_level_path() -> String:
 	if _selected_level == 2:
+		if _start_at_boss:
+			return LEVEL_2_BOSS_ARENA_SCENE_PATH
 		return LEVEL_2_SCENE_PATH if level_2_scene_path.is_empty() else level_2_scene_path
 	return LEVEL_1_SCENE_PATH if level_1_scene_path.is_empty() else level_1_scene_path
 
@@ -186,8 +208,25 @@ func _update_level_selection_ui() -> void:
 			level_2_button.add_theme_stylebox_override("normal", _selected_btn_style if is_l2 else _normal_btn_style)
 		level_2_button.add_theme_color_override("font_color", selected_font if is_l2 else normal_font)
 		level_2_button.text = "▶ LEVEL 2" if is_l2 else "LEVEL 2"
+	if from_start_button != null:
+		var is_start := not _start_at_boss
+		if _selected_btn_style != null and _normal_btn_style != null:
+			from_start_button.add_theme_stylebox_override("normal", _selected_btn_style if is_start else _normal_btn_style)
+		from_start_button.add_theme_color_override("font_color", selected_font if is_start else normal_font)
+		from_start_button.text = "▶ FROM START" if is_start else "FROM START"
+	if fight_boss_button != null:
+		var is_boss := _start_at_boss
+		if _selected_btn_style != null and _normal_btn_style != null:
+			fight_boss_button.add_theme_stylebox_override("normal", _selected_btn_style if is_boss else _normal_btn_style)
+		fight_boss_button.add_theme_color_override("font_color", selected_font if is_boss else normal_font)
+		fight_boss_button.text = "▶ FIGHT BOSS" if is_boss else "FIGHT BOSS"
 	if play_button != null:
-		play_button.text = "PLAY" if _is_pause_overlay else ("PLAY LEVEL %d" % _selected_level)
+		if _is_pause_overlay:
+			play_button.text = "PLAY"
+		elif _start_at_boss:
+			play_button.text = "FIGHT LEVEL %d BOSS" % _selected_level
+		else:
+			play_button.text = "PLAY LEVEL %d" % _selected_level
 
 
 func reset_panels() -> void:
@@ -406,6 +445,14 @@ func _on_level_2_pressed() -> void:
 	select_starting_level(2)
 
 
+func _on_from_start_pressed() -> void:
+	select_fight_boss_mode(false)
+
+
+func _on_fight_boss_pressed() -> void:
+	select_fight_boss_mode(true)
+
+
 func _on_play_pressed() -> void:
 	if _is_pause_overlay:
 		resume_requested.emit()
@@ -416,6 +463,8 @@ func _on_play_pressed() -> void:
 	var pause_mgr := get_node_or_null("/root/PauseMenuManager")
 	if pause_mgr != null and pause_mgr.has_method("clear_player_progress"):
 		pause_mgr.clear_player_progress()
+	if pause_mgr != null and pause_mgr.has_method("set_pending_boss_start"):
+		pause_mgr.set_pending_boss_start(_start_at_boss)
 	var target_scene_path: String = get_selected_level_path()
 	var err: Error = get_tree().change_scene_to_file(target_scene_path)
 	if err != OK:

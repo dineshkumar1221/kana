@@ -8,6 +8,17 @@ const MAIN_MENU_SCENE_PATH := "res://Scenes/UI/MainMenu.tscn"
 var _pause_layer: CanvasLayer = null
 var _pause_menu: Control = null
 var saved_player_state: Dictionary = {}
+var pending_boss_start: bool = false
+
+
+func set_pending_boss_start(enabled: bool) -> void:
+	pending_boss_start = enabled
+
+
+func consume_pending_boss_start() -> bool:
+	var val: bool = pending_boss_start
+	pending_boss_start = false
+	return val
 
 
 func save_player_progress(player: Node) -> void:

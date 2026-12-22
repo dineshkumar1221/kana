@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://brv25ht08sbyg"]
 
 [ext_resource type="Script" path="res://Scripts/Environment/thorn_hazard.gd" id="1_thorn"]
 

@@ -1,0 +1,95 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_summoned_minion.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(426, 580, 94, 87)
+margin = Rect2(21, 11, 42, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(536, 582, 130, 85)
+margin = Rect2(3, 13, 6, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(682, 576, 117, 91)
+margin = Rect2(9, 7, 19, 7)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(815, 573, 113, 94)
+margin = Rect2(11, 4, 23, 4)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_5"]
+atlas = ExtResource("2_tex")
+region = Rect2(944, 580, 124, 87)
+margin = Rect2(6, 11, 12, 11)
+filter_clip = true
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_golem"]
+radius = 30.0
+height = 88.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_golem_dmg"]
+size = Vector2(126, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_5")
+}],
+"loop": true,
+"name": &"move",
+"speed": 6.5
+}]
+
+[node name="BossSummonedGolem" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_script")
+max_health = 50
+move_speed = 92.0
+attack_damage = 18
+attack_range = 72.0
+attack_cooldown = 1.85
+windup_duration = 0.45
+lifetime = 18.0
+xp_category = "large"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -51.45)
+scale = Vector2(1.05, 1.05)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("CapsuleShape2D_golem")
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_golem_dmg")

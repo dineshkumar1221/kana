@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_special_eruption.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erupt_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(426, 773, 229, 118)
+margin = Rect2(13, 4, 27, 4)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erupt_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(671, 782, 252, 109)
+margin = Rect2(2, 13, 4, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erupt_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(939, 792, 191, 99)
+margin = Rect2(32, 23, 65, 23)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spec"]
+size = Vector2(672, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erupt_2")
+}],
+"loop": false,
+"name": &"erupt",
+"speed": 7.0
+}]
+
+[node name="BossSpecialEruption" type="Node2D"]
+z_index = 2
+script = ExtResource("1_script")
+
+[node name="WarningVisual" type="ColorRect" parent="."]
+offset_left = -350.0
+offset_top = -175.0
+offset_right = 350.0
+color = Color(0.18, 0.95, 0.52, 0.25)
+
+[node name="WarningBorderTop" type="ColorRect" parent="."]
+offset_left = -350.0
+offset_top = -175.0
+offset_right = 350.0
+offset_bottom = -170.0
+color = Color(0.45, 1, 0.72, 0.85)
+
+[node name="CrystalLeft" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-210, -82.35)
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"erupt"
+
+[node name="CrystalCenter" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -82.35)
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"erupt"
+
+[node name="CrystalRight" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(210, -82.35)
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"erupt"
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_spec")

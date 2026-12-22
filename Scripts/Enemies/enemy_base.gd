@@ -12,6 +12,8 @@ signal died
 @export var patrol_distance: float = 100.0
 @export var contact_damage: int = 15
 @export var attack_cooldown: float = 0.8
+@export_enum("small", "medium", "large", "mini_boss", "level_2_boss") var xp_category: String = "medium"
+@export var xp_reward_override: int = -1
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var health: int = 50
@@ -69,7 +71,7 @@ func _process_contact_damage() -> void:
 		_try_damage_player(body, contact_damage)
 
 
-func take_damage(amount: int, source_x: float = global_position.x) -> void:
+func take_damage(amount: int, source_x: float = global_position.x, _from_ability: bool = false) -> void:
 	if is_dead or health_component == null:
 		return
 	if not health_component.take_damage(amount, source_x):
@@ -112,6 +114,7 @@ func _on_health_component_defeated() -> void:
 	animated_sprite.modulate = Color.WHITE
 	_disable_combat_areas()
 	_on_enemy_defeated()
+	grant_defeat_xp()
 	died.emit()
 
 	if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation("dead"):
@@ -151,6 +154,15 @@ func _on_base_animation_finished() -> void:
 		_start_safe_removal()
 		return
 	_on_enemy_animation_finished()
+
+
+func grant_defeat_xp() -> int:
+	if has_meta("_xp_awarded") and bool(get_meta("_xp_awarded")):
+		return 0
+	var mgr := get_node_or_null("/root/ProgressionManager")
+	if mgr != null and mgr.has_method("award_enemy_xp"):
+		return mgr.award_enemy_xp(self, xp_category, xp_reward_override)
+	return 0
 
 
 # Virtual hooks overridden by subclasses.

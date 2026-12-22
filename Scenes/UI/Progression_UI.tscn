@@ -1,0 +1,368 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/progression_ui.gd" id="1_prog_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.09, 0.14, 0.80)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.75, 0.45, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_bg"]
+bg_color = Color(0.06, 0.10, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.58, 0.48, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.24, 0.90, 0.60, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ability_slot"]
+bg_color = Color(0.08, 0.10, 0.15, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.82, 0.62, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unlock_banner"]
+bg_color = Color(0.06, 0.10, 0.11, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.84, 0.42, 0.98)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Progression_UI" type="CanvasLayer"]
+layer = 12
+script = ExtResource("1_prog_ui")
+
+[node name="XPAnchor" type="MarginContainer" parent="."]
+offset_left = 16.0
+offset_top = 172.0
+offset_right = 280.0
+offset_bottom = 258.0
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="XPAnchor"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="XPAnchor/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="XPAnchor/PanelContainer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="XPAnchor/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="XPLabel" type="Label" parent="XPAnchor/PanelContainer/MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.62, 1, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.06, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 13
+text = "XP: 0 / 100"
+
+[node name="TierLabel" type="Label" parent="XPAnchor/PanelContainer/MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.50, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.06, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "POWERS: 0"
+horizontal_alignment = 2
+
+[node name="XPBar" type="ProgressBar" parent="XPAnchor/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+max_value = 100.0
+step = 0.5
+show_percentage = false
+
+[node name="NextPowerLabel" type="Label" parent="XPAnchor/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.06, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "Next Power: Energy Blast"
+
+[node name="AbilityAnchor" type="MarginContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -66.0
+offset_right = 620.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="AbilityHBox" type="HBoxContainer" parent="AbilityAnchor"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BlastSlot" type="PanelContainer" parent="AbilityAnchor/AbilityHBox"]
+custom_minimum_size = Vector2(142, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ability_slot")
+
+[node name="Margin" type="MarginContainer" parent="AbilityAnchor/AbilityHBox/BlastSlot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="AbilityAnchor/AbilityHBox/BlastSlot/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="AbilityAnchor/AbilityHBox/BlastSlot/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="AbilityAnchor/AbilityHBox/BlastSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.60, 1, 0.80, 1)
+theme_override_font_sizes/font_size = 12
+text = "Energy Blast"
+
+[node name="KeyLabel" type="Label" parent="AbilityAnchor/AbilityHBox/BlastSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "[K]"
+
+[node name="StatusLabel" type="Label" parent="AbilityAnchor/AbilityHBox/BlastSlot/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "LOCKED (100 XP)"
+
+[node name="ShieldSlot" type="PanelContainer" parent="AbilityAnchor/AbilityHBox"]
+custom_minimum_size = Vector2(142, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ability_slot")
+
+[node name="Margin" type="MarginContainer" parent="AbilityAnchor/AbilityHBox/ShieldSlot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="AbilityAnchor/AbilityHBox/ShieldSlot/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="AbilityAnchor/AbilityHBox/ShieldSlot/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="AbilityAnchor/AbilityHBox/ShieldSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Magic Shield"
+
+[node name="KeyLabel" type="Label" parent="AbilityAnchor/AbilityHBox/ShieldSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "[L]"
+
+[node name="StatusLabel" type="Label" parent="AbilityAnchor/AbilityHBox/ShieldSlot/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "LOCKED (200 XP)"
+
+[node name="SwordSlot" type="PanelContainer" parent="AbilityAnchor/AbilityHBox"]
+custom_minimum_size = Vector2(142, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ability_slot")
+
+[node name="Margin" type="MarginContainer" parent="AbilityAnchor/AbilityHBox/SwordSlot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="AbilityAnchor/AbilityHBox/SwordSlot/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="AbilityAnchor/AbilityHBox/SwordSlot/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="AbilityAnchor/AbilityHBox/SwordSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 1, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "Power Sword"
+
+[node name="KeyLabel" type="Label" parent="AbilityAnchor/AbilityHBox/SwordSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "[J]"
+
+[node name="StatusLabel" type="Label" parent="AbilityAnchor/AbilityHBox/SwordSlot/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "LOCKED (300 XP)"
+
+[node name="UltimateSlot" type="PanelContainer" parent="AbilityAnchor/AbilityHBox"]
+custom_minimum_size = Vector2(148, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ability_slot")
+
+[node name="Margin" type="MarginContainer" parent="AbilityAnchor/AbilityHBox/UltimateSlot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="AbilityAnchor/AbilityHBox/UltimateSlot/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="AbilityAnchor/AbilityHBox/UltimateSlot/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="AbilityAnchor/AbilityHBox/UltimateSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 1, 0.55, 1)
+theme_override_font_sizes/font_size = 12
+text = "Ultimate Forest"
+
+[node name="KeyLabel" type="Label" parent="AbilityAnchor/AbilityHBox/UltimateSlot/Margin/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "[U]"
+
+[node name="StatusLabel" type="Label" parent="AbilityAnchor/AbilityHBox/UltimateSlot/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "LOCKED (500 XP)"
+
+[node name="UnlockCenter" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UnlockPanel" type="PanelContainer" parent="UnlockCenter"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_unlock_banner")
+
+[node name="Margin" type="MarginContainer" parent="UnlockCenter/UnlockPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="UnlockCenter/UnlockPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="UnlockCenter/UnlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[ MAGICAL POWER UNLOCKED ]"
+horizontal_alignment = 1
+
+[node name="PowerNameLabel" type="Label" parent="UnlockCenter/UnlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.08, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "ENERGY BLAST"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="UnlockCenter/UnlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.05, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "NEW ABILITY AVAILABLE!"
+horizontal_alignment = 1
+autowrap_mode = 2

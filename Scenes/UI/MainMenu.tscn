@@ -433,13 +433,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
 [node name="MenuMargin" type="MarginContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 26
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 26
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 16
 
 [node name="MenuVBox" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="LevelSelectSection" type="VBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
@@ -465,7 +465,7 @@ alignment = 1
 custom_minimum_size = Vector2(134, 42)
 layout_mode = 2
 focus_neighbor_right = NodePath("../Level2Button")
-focus_neighbor_bottom = NodePath("../../../PlayButton")
+focus_neighbor_bottom = NodePath("../../StartModeButtonsHBox/FromStartButton")
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
@@ -484,7 +484,7 @@ text = "LEVEL 1"
 custom_minimum_size = Vector2(134, 42)
 layout_mode = 2
 focus_neighbor_left = NodePath("../Level1Button")
-focus_neighbor_bottom = NodePath("../../../PlayButton")
+focus_neighbor_bottom = NodePath("../../StartModeButtonsHBox/FightBossButton")
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
@@ -499,10 +499,64 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
 text = "LEVEL 2"
 
+[node name="StartModeLabel" type="Label" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.88, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "START FROM BEGINNING OR BOSS?"
+horizontal_alignment = 1
+
+[node name="StartModeButtonsHBox" type="HBoxContainer" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="FromStartButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/StartModeButtonsHBox"]
+custom_minimum_size = Vector2(134, 40)
+layout_mode = 2
+focus_neighbor_top = NodePath("../../LevelButtonsHBox/Level1Button")
+focus_neighbor_right = NodePath("../FightBossButton")
+focus_neighbor_bottom = NodePath("../../../PlayButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_selected")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "FROM START"
+
+[node name="FightBossButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox/LevelSelectSection/StartModeButtonsHBox"]
+custom_minimum_size = Vector2(134, 40)
+layout_mode = 2
+focus_neighbor_left = NodePath("../FromStartButton")
+focus_neighbor_top = NodePath("../../LevelButtonsHBox/Level2Button")
+focus_neighbor_bottom = NodePath("../../../PlayButton")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "FIGHT BOSS"
+
 [node name="PlayButton" type="Button" parent="UIScaleRoot/CenterWrapper/MainVBox/MenuPanel/MenuMargin/MenuVBox"]
 custom_minimum_size = Vector2(278, 48)
 layout_mode = 2
-focus_neighbor_top = NodePath("../LevelSelectSection/LevelButtonsHBox/Level1Button")
+focus_neighbor_top = NodePath("../LevelSelectSection/StartModeButtonsHBox/FromStartButton")
 focus_neighbor_bottom = NodePath("../VolumeButton")
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)

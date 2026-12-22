@@ -138,6 +138,8 @@ const DEFAULT_COIN_LAYOUT := [
 	{"name": "Coin_SkyTop_3", "pos": Vector2(12200, -8018)},
 ]
 
+const BOSS_ROOM_SPAWN := Vector2(13275.0, 568.0)
+
 var _player: Node2D = null
 var _player_camera: Camera2D = null
 var _in_dragon_room: bool = false
@@ -154,6 +156,13 @@ func _ready() -> void:
 	var trap := get_node_or_null("RollingRockTrap") as Node2D
 	if trap != null and trap.position.y > -2500.0:
 		trap.position = Vector2(110.0, -2844.0)
+	var pause_mgr := get_node_or_null("/root/PauseMenuManager")
+	if pause_mgr != null and pause_mgr.has_method("consume_pending_boss_start") and pause_mgr.consume_pending_boss_start():
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		if player == null:
+			player = get_node_or_null("Kana") as Node2D
+		if player != null:
+			player.global_position = BOSS_ROOM_SPAWN
 	_ensure_coins_present()
 	_ensure_enemies_present()
 	call_deferred("_configure_player_camera")

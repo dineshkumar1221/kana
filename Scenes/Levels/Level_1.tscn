@@ -1190,6 +1190,3 @@ position = Vector2(1210, -6397)
 
 [node name="Coin44" parent="." instance=ExtResource("20_atstt")]
 position = Vector2(1320, -6393)
-
-[node name="Key2" parent="." instance=ExtResource("10_bpd0e")]
-position = Vector2(963, 465)

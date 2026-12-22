@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_summoned_minion.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(485, 486, 141, 69)
+margin = Rect2(2, 9, 5, 9)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(642, 482, 110, 73)
+margin = Rect2(18, 5, 36, 5)
+filter_clip = true
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_spider"]
+radius = 22.0
+height = 52.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spider_dmg"]
+size = Vector2(100, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_2")
+}],
+"loop": true,
+"name": &"move",
+"speed": 7.5
+}]
+
+[node name="BossSummonedSpider" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_script")
+max_health = 25
+move_speed = 175.0
+attack_damage = 10
+attack_range = 54.0
+attack_cooldown = 1.25
+lifetime = 14.0
+xp_category = "small"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -30.42)
+scale = Vector2(0.78, 0.78)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("CapsuleShape2D_spider")
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_spider_dmg")

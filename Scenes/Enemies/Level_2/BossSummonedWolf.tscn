@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Level_2/boss_summoned_minion.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Level_2/level_2_boss_clean.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_1"]
+atlas = ExtResource("2_tex")
+region = Rect2(431, 382, 136, 70)
+margin = Rect2(7, 22, 14, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(583, 365, 143, 87)
+margin = Rect2(3, 5, 7, 5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_3"]
+atlas = ExtResource("2_tex")
+region = Rect2(742, 386, 132, 66)
+margin = Rect2(9, 26, 18, 26)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_move_4"]
+atlas = ExtResource("2_tex")
+region = Rect2(890, 386, 130, 66)
+margin = Rect2(10, 26, 20, 26)
+filter_clip = true
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wolf"]
+radius = 24.0
+height = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wolf_dmg"]
+size = Vector2(110, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_move_4")
+}],
+"loop": true,
+"name": &"move",
+"speed": 9.5
+}]
+
+[node name="BossSummonedWolf" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_script")
+max_health = 25
+move_speed = 215.0
+attack_damage = 12
+attack_range = 60.0
+attack_cooldown = 1.15
+lifetime = 14.0
+xp_category = "medium"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -40.48)
+scale = Vector2(0.88, 0.88)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CapsuleShape2D_wolf")
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_wolf_dmg")
